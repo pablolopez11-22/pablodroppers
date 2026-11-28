@@ -202,18 +202,94 @@ html:not(.js) .header, .header.is-solid { background: rgba(28,40,32,.96); backdr
   background: linear-gradient(270deg, rgba(255,224,150,.38), rgba(255,210,130,.1) 50%, transparent 85%);
   clip-path: polygon(100% 18%, 0 0, 0 100%, 100% 26%); filter: blur(6px); mix-blend-mode: screen; opacity: 0; pointer-events: none;
 }
-.moto.is-on .moto__lamp { opacity: 1; animation: lampOn .9s steps(1) both; }
-.moto.is-on .moto__beam { opacity: 1; animation: lampOn .9s steps(1) both; }
-@keyframes lampOn { 0% { opacity: 0; } 15% { opacity: 1; } 25% { opacity: .2; } 40% { opacity: 1; } 50% { opacity: .5; } 60%, 100% { opacity: 1; } }
-/* Entrada: la Vespa llega rodando y frena */
-.moto.is-arriving { animation: rideIn 1.5s cubic-bezier(.2, .7, .25, 1) both; }
+/* =========================================================
+   Secuencia de entrada de la portada (la dirige js/hero3d.js)
+   is-show → el rótulo se enciende · is-ride → entra la Vespa
+   is-brake → frena · is-idle → ralentí y humo · is-lit → faro
+   ========================================================= */
+/* Estado inicial (solo con JavaScript): todo a oscuras y la Vespa fuera */
+.js .hero:not(.is-show) .scene__back .sign3d { filter: brightness(.12); }
+.js .hero:not(.is-show) .sign3d__glow { opacity: 0; }
+.js .hero:not(.is-ride) .moto { opacity: 0; transform: translateX(140%); }
+.js .hero:not(.is-show) .hero__content > * { opacity: 0; transform: translateY(16px); }
+/* Red de seguridad: si el script fallara, todo aparece a los 6 s */
+.js .hero:not(.is-show) .hero__content > *, .js .hero:not(.is-ride) .moto { animation: failsafeShow 0s 6s forwards; }
+@keyframes failsafeShow { to { opacity: 1; transform: none; } }
+
+/* 1 · El rótulo se enciende como un neón */
+.hero.is-show .scene__back .sign3d { animation: neonOn 1.1s linear both; }
+@keyframes neonOn {
+  0% { filter: brightness(.12); } 8% { filter: brightness(1.1); } 12% { filter: brightness(.2); }
+  20% { filter: brightness(1.25); } 24% { filter: brightness(.35); } 36% { filter: brightness(1.6); }
+  60% { filter: brightness(1.15); } 100% { filter: brightness(1); }
+}
+.sign3d__ring {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0;
+  border: 2px solid rgba(255,220,150,.9); box-shadow: 0 0 24px rgba(255,200,110,.7), inset 0 0 24px rgba(255,200,110,.5);
+}
+.hero.is-show .sign3d__ring { animation: ringOut 1.3s cubic-bezier(.2,.7,.3,1) .38s both; }
+.hero.is-show .sign3d__ring + .sign3d__ring { animation-delay: .62s; }
+@keyframes ringOut { 0% { transform: scale(.75); opacity: 0; } 15% { opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+
+/* 2 · La Vespa entra a toda velocidad, frena y se asienta */
+.hero.is-ride .moto { animation: rideIn 1.15s cubic-bezier(.12,.8,.25,1) both; }
 @keyframes rideIn {
-  0% { transform: translateX(120%) rotate(-1.5deg); filter: blur(5px); opacity: 0; }
-  15% { opacity: 1; }
-  70% { transform: translateX(-3%) rotate(1.2deg); filter: blur(0); }
-  85% { transform: translateX(1%) rotate(-.4deg); }
+  0% { transform: translateX(140%) skewX(-10deg); opacity: 0; }
+  12% { opacity: 1; }
+  62% { transform: translateX(-5%) skewX(5deg) rotate(-2.2deg); }
+  80% { transform: translateX(1.5%) skewX(-1deg) rotate(.8deg); }
+  92% { transform: translateX(-.4%) rotate(-.25deg); }
   100% { transform: none; }
 }
+.moto__speed { position: absolute; left: 45%; right: -70%; top: 22%; bottom: 22%; pointer-events: none; opacity: 0; }
+.moto__speed i { position: absolute; right: 0; height: 2px; border-radius: 2px; width: 70%; background: linear-gradient(90deg, rgba(255,226,160,.85), transparent); }
+.moto__speed i:nth-child(1) { top: 8%; width: 60%; } .moto__speed i:nth-child(2) { top: 28%; width: 85%; }
+.moto__speed i:nth-child(3) { top: 50%; width: 55%; } .moto__speed i:nth-child(4) { top: 70%; width: 90%; }
+.moto__speed i:nth-child(5) { top: 90%; width: 65%; }
+.hero.is-ride .moto__speed { animation: speedLines .8s ease-out both; }
+@keyframes speedLines { 0% { opacity: 0; transform: translateX(-20%); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateX(30%); } }
+.moto__dust {
+  position: absolute; left: 62%; bottom: -4%; width: 46%; height: 22%; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse, rgba(214,186,140,.55), rgba(160,130,90,.2) 45%, transparent 70%); filter: blur(4px);
+}
+.hero.is-brake .moto__dust { animation: dust 1.1s ease-out both; }
+@keyframes dust { 0% { opacity: 0; transform: scale(.4) translateX(-10%); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6) translate(14%, -14%); } }
+
+/* 3 · Ralentí: vibración ligera del motor y humo del tubo de escape */
+.hero.is-idle .moto__img { animation: idle .09s linear 22 alternate; }
+@keyframes idle { from { transform: translate(0, 0); } to { transform: translate(.6px, -.5px); } }
+.moto__smoke { position: absolute; left: 84%; top: 72%; width: 1px; height: 1px; pointer-events: none; }
+.moto__smoke i {
+  position: absolute; left: 0; top: 0; width: 36px; height: 36px; margin: -18px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgba(210,200,185,.45), transparent 70%); filter: blur(3px);
+}
+.hero.is-idle .moto__smoke i { animation: smoke 2.4s ease-out 3; }
+.hero.is-idle .moto__smoke i:nth-child(2) { animation-delay: .8s; }
+.hero.is-idle .moto__smoke i:nth-child(3) { animation-delay: 1.6s; }
+@keyframes smoke { 0% { opacity: 0; transform: scale(.3); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(50px, -70px) scale(2.6); } }
+
+/* 4 · Faro: parpadea, se enciende y el haz barre hasta el rótulo */
+.hero.is-lit .moto__lamp { opacity: 1; animation: lampOn .8s steps(1) both; }
+.hero.is-lit .moto__beam { opacity: 1; transform-origin: 100% 22%; animation: lampOn .8s steps(1) both, beamSweep 1s cubic-bezier(.3,.8,.3,1) both; }
+@keyframes lampOn { 0% { opacity: 0; } 15% { opacity: 1; } 25% { opacity: .2; } 40% { opacity: 1; } 50% { opacity: .5; } 60%, 100% { opacity: 1; } }
+@keyframes beamSweep { from { transform: translateY(-22%) rotate(-24deg); } to { transform: translateY(-22%) rotate(0); } }
+.hero.is-lit .sign3d__glow { animation: glowBurst 1.2s ease-out .2s both, glowPulse 4.5s ease-in-out 1.4s infinite; }
+@keyframes glowBurst { 0% { opacity: .55; transform: scale(1); } 30% { opacity: 1; transform: scale(1.12); } 100% { opacity: .55; transform: scale(1); } }
+
+/* El texto aparece por partes */
+.hero.is-show .hero__content > * { animation: textIn .7s cubic-bezier(.2,.7,.3,1) both; }
+.hero.is-show .hero__content > *:nth-child(1) { animation-delay: .9s; }
+.hero.is-show .hero__content > *:nth-child(2) { animation-delay: 1.05s; }
+.hero.is-show .hero__content > *:nth-child(3) { animation-delay: 1.2s; }
+.hero.is-show .hero__content > *:nth-child(4) { animation-delay: 1.4s; }
+.hero.is-show .hero__content > *:nth-child(5) { animation-delay: 1.6s; }
+.hero.is-show .hero__content > *:nth-child(n+6) { animation-delay: 1.8s; }
+@keyframes textIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero .moto, .js .hero .hero__content > *, .js .hero .scene__back .sign3d { opacity: 1 !important; transform: none !important; filter: none !important; }
+}
+
 .sign3d { position: relative; width: var(--d); height: var(--d); perspective: 1600px; }
 .sign3d__glow {
   position: absolute; inset: -22%; border-radius: 50%; pointer-events: none;
