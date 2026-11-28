@@ -153,7 +153,9 @@ html:not(.js) .header, .header.is-solid { background: rgba(28,40,32,.96); backdr
   display: flex; align-items: center;
   padding: calc(var(--header-h) + 24px) 0 72px;
   color: #fff;
-  background: radial-gradient(ellipse 60% 70% at 70% 48%, #3b2814 0%, #1c140c 55%, #0f0b07 100%);
+  background:
+    linear-gradient(180deg, transparent 72%, #0f0b07 100%),      /* el borde inferior empalma con la oferta */
+    radial-gradient(ellipse 60% 70% at 70% 48%, #3b2814 0%, #1c140c 55%, #0f0b07 100%);
 }
 .hero__inner {
   --w: min(40vw, calc(var(--vh) * 70), 600px);   /* ancho de la escena 3D */
@@ -473,7 +475,11 @@ html:not(.js) .header, .header.is-solid { background: rgba(28,40,32,.96); backdr
 @keyframes pillBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 @keyframes shine { 0% { left: -50%; } 55%, 100% { left: 130%; } }
 
-.offer { background: var(--cream); padding-bottom: 0; }
+/* El cupón hace de puente: el oscuro de la portada sigue hasta su mitad y luego empieza el crema */
+.offer {
+  padding-top: clamp(28px, 5vw, 56px); padding-bottom: 0;
+  background: linear-gradient(180deg, #0f0b07 0, #0f0b07 calc(50% + 20px), var(--cream) calc(50% + 20px));
+}
 .coupon {
   position: relative; max-width: 980px; margin: 0 auto; border-radius: 26px; overflow: hidden; color: var(--cream);
   background: radial-gradient(ellipse 60% 80% at 0% 40%, rgba(201,162,90,.16), transparent 60%), var(--green);
