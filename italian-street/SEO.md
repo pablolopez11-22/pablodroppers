@@ -1,7 +1,7 @@
 # Posicionamiento (SEO) · Italian Street
 
 ## Hecho en la web
-- Título y descripción con búsquedas locales ("restaurante italiano en Málaga", "pizza romana", "Palma-Palmilla").
+- Título y descripción con búsquedas locales ("restaurante italiano en Málaga", "pizza romana", "Las Virreinas").
 - Datos estructurados schema.org `Restaurant` con dirección, horario, teléfono, reservas, Instagram y **la carta completa** (`Menu`, 66 platos con precio y marca de vegetariano).
 - Carta en HTML dentro de la página para buscadores (se regenera con `node seo/generar.mjs` si cambia `js/menu.js`).
 - Textos alternativos en las fotos, una sola cabecera H1, `robots.txt`, etiquetas para compartir (Open Graph).
