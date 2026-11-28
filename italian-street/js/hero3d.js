@@ -51,7 +51,7 @@
     W = hero.clientWidth; H = hero.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.round(Math.min(70, Math.max(28, W / 22)));
+    var n = Math.round(Math.min(32, Math.max(14, W / 45)));
     sparks = [];
     for (var k = 0; k < n; k++) sparks.push(spawn(true));
   }
@@ -108,7 +108,7 @@
         l.style.setProperty('--px', ((user.x + autoX) * dpt * w * 0.03).toFixed(1) + 'px');
         l.style.setProperty('--py', ((user.y + autoY) * dpt * w * 0.015).toFixed(1) + 'px');
       });
-      if (ctx && !calm) { drawSparks(t); drawBursts(); }
+      if (ctx && !calm) drawSparks(t);
     }
     requestAnimationFrame(frame);
   }
@@ -116,49 +116,21 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(hero);
   }
-  // ---------- Secuencia de entrada (después de la animación de la fachada) ----------
+  // ---------- Entrada (después de la animación de la fachada) ----------
   var started = false;
-  function at(ms, fn) { setTimeout(fn, ms); }
   function show() {
     if (started) return; started = true;
-    if (calm) { hero.classList.add('is-show', 'is-ride', 'is-lit'); return; }
-    hero.classList.add('is-show');                       // el rótulo se enciende
-    at(380, function () { burst(0.62, 0.45, 70); });     // chispas al encenderse
-    at(500, function () { hero.classList.add('is-ride'); });  // entra la Vespa
-    at(1200, function () { hero.classList.add('is-brake'); }); // frenazo y polvo
-    at(1650, function () { hero.classList.add('is-idle'); });  // ralentí y humo
-    at(2050, function () { hero.classList.add('is-lit'); });   // faro
+    hero.classList.add('is-show');
+    setTimeout(function () { hero.classList.add('is-lit'); }, calm ? 0 : 2200);   // faro
+    setTimeout(function () { hero.classList.add('is-revealed'); }, calm ? 0 : 2450); // fin del foco
   }
   var root = document.documentElement;
   if (root.classList.contains('intro-lock')) {
     var mo = new MutationObserver(function () {
-      if (!root.classList.contains('intro-lock')) { mo.disconnect(); setTimeout(show, 250); }
+      if (!root.classList.contains('intro-lock')) { mo.disconnect(); setTimeout(show, 200); }
     });
     mo.observe(root, { attributes: true, attributeFilter: ['class'] });
   } else requestAnimationFrame(function () { setTimeout(show, 120); });
-
-  // Chispas doradas que salen del rótulo al encenderse
-  var bursts = [];
-  function burst(fx, fy, n) {
-    if (!ctx) return;
-    var r = sign.getBoundingClientRect(), h = hero.getBoundingClientRect(), z = window.__Z || 1;
-    var cx = (r.left - h.left + r.width / 2) / z, cy = (r.top - h.top + r.height / 2) / z;
-    for (var k = 0; k < n; k++) {
-      var a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 6;
-      bursts.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5, life: 1, r: 1 + Math.random() * 2.2 });
-    }
-  }
-  function drawBursts() {
-    if (!bursts.length) return;
-    ctx.globalCompositeOperation = 'lighter';
-    bursts = bursts.filter(function (p) { return p.life > 0; });
-    bursts.forEach(function (p) {
-      p.x += p.vx; p.y += p.vy; p.vy += .12; p.vx *= .985; p.life -= .014;
-      ctx.fillStyle = 'rgba(255,214,140,' + Math.max(0, p.life) + ')';
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.globalCompositeOperation = 'source-over';
-  }
 
   window.addEventListener('resize', resize);
   resize();
