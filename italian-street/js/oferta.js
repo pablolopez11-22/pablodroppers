@@ -7,8 +7,10 @@
    ========================================================= */
 const OFERTA_ACTIVA = true;
 const FRANJAS = [
-  { day: 1, from: '13:00', to: '16:00', label: 'lunes al mediodía' },
   { day: 3, from: '13:00', to: '16:00', label: 'miércoles al mediodía' },
+  { day: 3, from: '20:00', to: '24:00', label: 'miércoles por la noche' },
+  { day: 4, from: '13:00', to: '16:00', label: 'jueves al mediodía' },
+  { day: 4, from: '20:00', to: '24:00', label: 'jueves por la noche' },
   { day: 0, from: '20:00', to: '24:00', label: 'domingo por la noche' },
 ];
 

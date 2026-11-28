@@ -467,6 +467,7 @@ html:not(.js) .header, .header.is-solid { background: rgba(28,40,32,.96); backdr
 .wday__l { font: 800 18px/1 var(--font-display); }
 .wday__x { font: 400 18px/18px var(--font-body); }
 .wday__t { font: 600 9px/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
+.wday__ic { display: flex; gap: 1px; height: 18px; align-items: center; }
 .wday svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .wday svg path:only-child { fill: currentColor; stroke: none; }
 .wday.is-on {
@@ -474,7 +475,7 @@ html:not(.js) .header, .header.is-solid { background: rgba(28,40,32,.96); backdr
   background: radial-gradient(circle at 35% 25%, #ffe8ad, #c9a25a 70%);
   box-shadow: 0 0 0 0 rgba(255,214,130,.6); animation: dayGlow 2.4s ease-in-out infinite;
 }
-.wday.is-on:nth-child(3) { animation-delay: .4s; } .wday.is-on:nth-child(7) { animation-delay: .8s; }
+.wday.is-on:nth-child(4) { animation-delay: .4s; } .wday.is-on:nth-child(7) { animation-delay: .8s; }
 @keyframes dayGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,214,130,.0), 0 6px 14px -6px rgba(0,0,0,.6); transform: translateY(0); }
   50% { box-shadow: 0 0 18px 2px rgba(255,214,130,.45), 0 6px 14px -6px rgba(0,0,0,.6); transform: translateY(-3px); } }
 .wday.is-today { outline: 2px solid #fff; outline-offset: 2px; }
@@ -514,6 +515,7 @@ html:not(.js) .header, .header.is-solid { background: rgba(28,40,32,.96); backdr
   .wday { padding: 9px 0 7px; border-radius: 10px; }
   .wday__l { font-size: 16px; }
   .wday__t { font-size: 7.5px; letter-spacing: .02em; }
+  .wday__ic svg { width: 14px; height: 14px; }
   .promo-pill { font-size: 12px; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .promo-pill, .promo-pill::after { animation: none; } }

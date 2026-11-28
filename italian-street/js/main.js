@@ -6,9 +6,9 @@
 
 // Horario (0 = domingo … 6 = sábado). slots vacío = cerrado.
 const HORARIO = [
-  { day: 1, label: 'Lunes',     slots: [['13:00', '16:00']], note: 'cerrado por la noche' },
+  { day: 1, label: 'Lunes',     slots: [], note: 'cerrado por descanso' },
   { day: 2, label: 'Martes',    slots: [], note: 'cerrado por descanso' },
-  { day: 3, label: 'Miércoles', slots: [['13:00', '16:00']], note: 'cerrado por la noche' },
+  { day: 3, label: 'Miércoles', slots: [['13:00', '16:00'], ['20:00', '00:00']] },
   { day: 4, label: 'Jueves',    slots: [['13:00', '16:00'], ['20:00', '00:00']] },
   { day: 5, label: 'Viernes',   slots: [['13:00', '16:00'], ['20:00', '00:00']] },
   { day: 6, label: 'Sábado',    slots: [['13:00', '16:00'], ['20:00', '00:00']] },

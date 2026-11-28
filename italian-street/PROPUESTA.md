@@ -35,12 +35,12 @@ Esta propuesta es una **web a medida**, pensada **primero para el móvil**, que:
 - En el móvil, todas las secciones a la vista y un botón "Siguiente sección".
 
 ### Secciones especiales
-- **Oferta "Pizzas a 10 € para llevar"**: un cupón animado con un **calendario de los días válidos** (lunes y miércoles al mediodía, domingos por la noche) y aviso en directo ("¡Ahora!", "Hoy hay oferta", "Hoy no hay oferta"). Los pedidos se hacen llamando.
+- **Oferta "Pizzas a 10 € para llevar"**: un cupón animado con un **calendario de los días válidos** (miércoles y jueves a mediodía y noche, y domingos por la noche) y aviso en directo ("¡Ahora!", "Hoy hay oferta", "Hoy no hay oferta"). Los pedidos se hacen llamando.
 - **"Crea tu pasta"**: un mapa de Italia con el origen de cada salsa y la pasta que recomienda la casa.
 - **Pizarra "Fuera de carta"** con las sugerencias de la semana, que **el propio restaurante actualiza desde una hoja de Google**, sin tocar la web.
 - **Recorrido por el local**: un carrusel de fotos reales (puerta, rótulo, sala, baldas y mesa).
 - **Opiniones reales** de Google y la valoración de 4,6 ★.
-- **Horario** con el estado en directo ("Abierto hasta las 16:00", "Hoy cerrado por descanso"), la dirección, el mapa y "Cómo llegar".
+- **Horario** con el estado en directo ("Abierto hasta las 16:00", "Hoy cerrado por descanso"; abre de miércoles a domingo), la dirección, el mapa y "Cómo llegar".
 
 ### Reservas
 - Todos los botones de "Reservar" abren dos opciones:
