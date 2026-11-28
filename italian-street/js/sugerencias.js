@@ -17,7 +17,7 @@
    B) Editando la lista SUGERENCIAS de aquí abajo y volviendo a
       publicar la web.
 
-   Si no hay ninguna sugerencia, se ve la pizarra solo con el título.
+   Si no hay ninguna sugerencia, la sección no se muestra.
    ========================================================= */
 const HOJA_CSV = '';            // enlace .csv de la hoja publicada
 const PERIODO = 'de la semana'; // «del día», «de la semana», «de otoño»…
@@ -35,10 +35,10 @@ const SUGERENCIAS = [
 
   function pintar(items) {
     items = items.filter(function (s) { return s.nombre && !/^\s*no\s*$/i.test(s.visible || ''); });
-    var note = document.getElementById('suggNote');
-    section.hidden = false;
-    section.classList.toggle('is-empty', !items.length);
-    if (note) note.hidden = !items.length;
+    // Sin sugerencias, la sección y su enlace del menú no se muestran
+    var navLink = document.getElementById('navSugg');
+    section.hidden = !items.length;
+    if (navLink) navLink.hidden = !items.length;
     if (!items.length) { list.innerHTML = ''; return; }
     list.innerHTML = items.map(function (s) {
       var precio = String(s.precio || '').trim();

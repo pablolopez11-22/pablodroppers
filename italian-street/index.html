@@ -918,7 +918,7 @@
 
       <nav class="nav" id="nav" aria-label="Principal">
         <a href="#carta">Carta</a>
-        <a href="#sugerencias">Sugerencias</a>
+        <a href="#sugerencias" id="navSugg" hidden>Sugerencias</a>
         <a href="#crea">Crea tu pasta</a>
         <a href="#local">El local</a>
         <a href="#visitanos">Horario y reservas</a>
@@ -940,7 +940,6 @@
       <div class="hero__inner">
         <div class="hero__content">
           <a class="promo-pill" href="#oferta"><span class="promo-pill__tag">Oferta</span><span class="promo-pill__txt"><b>Pizzas a 10 €</b> · mié, jue y dom</span><span class="promo-pill__go" aria-hidden="true">→</span></a>
-          <p class="kicker kicker--light">Cucina italiana · Pizza romana</p>
           <h1 class="hero__title">
             Dalla strada italiana<br>
             <em>alla tua tavola.</em>
@@ -987,12 +986,6 @@
     </section>
 
     <!-- ============ CINTA ============ -->
-    <div class="ribbon-wrap" aria-hidden="true"><div class="ribbon">
-      <div class="ribbon__track">
-        <span>Pizza romana</span><span>✦</span><span>Pasta al dente</span><span>✦</span><span>Pasta ripiena</span><span>✦</span><span>Al forno</span><span>✦</span><span>Risotto</span><span>✦</span><span>Dolci</span><span>✦</span>
-        <span>Pizza romana</span><span>✦</span><span>Pasta al dente</span><span>✦</span><span>Pasta ripiena</span><span>✦</span><span>Al forno</span><span>✦</span><span>Risotto</span><span>✦</span><span>Dolci</span><span>✦</span>
-      </div>
-    </div></div>
 
     <!-- ============ OFERTA (se activa/desactiva en js/oferta.js) ============ -->
     <section class="section offer" id="oferta" aria-labelledby="offerTitle">
@@ -1034,10 +1027,9 @@
     <!-- ============ CARTA ============ -->
     <section class="section carta" id="carta">
       <div class="container">
-        <header class="section__head section__head--center reveal">
-          <p class="kicker kicker--center">La carta</p>
-          <h2 class="section__title">Benvenuti a <em>tavola</em></h2>
-          <span class="tricolor" aria-hidden="true"></span>
+        <header class="section__head section__head--center">
+          <h2 class="section__title">La carta</h2>
+          <p class="section__lead">Pizza romana de fermentación lenta, pasta fresca y recetas al horno. Busca un plato o filtra por alérgenos.</p>
         </header>
 
         <div class="tabs" role="tablist" aria-label="Secciones de la carta" id="tabs"></div>
@@ -1080,7 +1072,7 @@
         <p class="allergens-note">
           <strong>Importante:</strong> para cualquier alergia o intolerancia, consulta a nuestro personal antes de pedir.
           Algunos productos pueden contener trazas por contaminación cruzada.
-          <span class="veg" aria-hidden="true">V</span> vegetariano · <span aria-hidden="true">🌶</span> picante.
+          <span class="veg" aria-hidden="true">V</span> vegetariano · <span class="hot"><svg class="ico-hot" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-.4 1.3-1.3 2.1-2.6 2.4 1.1.6 1.7 1.6 1.7 2.9C15.6 14 10.8 19 4.5 20.5c-.8.2-.9 1.2-.1 1.4C12.6 24 21 17.6 20.6 9.6c-.1-1.7-1-3-2.4-3.6.1-1-.3-2-1-2.9z"/><path d="M14.3 2.1c.9.3 1.5 1 1.6 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span> picante.
         </p>
       </div>
     </section>
@@ -1088,7 +1080,7 @@
     <!-- ============ SUGERENCIAS (se editan en js/sugerencias.js o en la hoja de Google) ============ -->
     <section class="section sugg" id="sugerencias" hidden>
       <div class="container">
-        <div class="board reveal">
+        <div class="board">
           <div class="board__inner">
             <p class="board__kicker">Fuera de carta</p>
             <h2 class="board__title">Sugerencias <span id="suggPeriod">de la semana</span></h2>
@@ -1104,13 +1096,12 @@
     <!-- ============ CREA TU PASTA ============ -->
     <section class="section crea" id="crea">
       <div class="container">
-        <header class="section__head reveal">
-          <p class="kicker kicker--light">Il viaggio della pasta</p>
-          <h2 class="section__title section__title--light">Crea tu <em>pasta</em></h2>
+        <header class="section__head">
+          <h2 class="section__title section__title--light">Crea tu pasta</h2>
           <p class="section__sub">Cada salsa tiene su tierra. Viaja por Italia, descubre de dónde viene cada receta y combínala con la pasta que quieras.</p>
         </header>
 
-        <div class="mappa reveal">
+        <div class="mappa">
           <div class="mappa__map">
             <svg class="imap" id="mapSvg" viewBox="0 0 560 640" role="group" aria-label="Mapa de Italia con el origen de nuestras salsas">
               <defs>
@@ -1155,8 +1146,7 @@
         <div class="tour__track" id="tourTrack">
 
           <header class="tour__intro">
-            <p class="kicker">El local</p>
-            <h2 class="section__title" id="tourTitle">Pasa, siéntate,<br><em>sei a casa.</em></h2>
+            <h2 class="section__title" id="tourTitle">El local</h2>
             <p class="tour__lead">Paredes verde oliva, piedra, madera y luz cálida. Acompáñanos en un paseo por Italian Street, tu restaurante italiano en Las Virreinas, Málaga.</p>
             <p class="tour__hint" aria-hidden="true"><span class="tour__hint-line"></span> Desliza para pasear por el local</p>
           </header>
@@ -1165,7 +1155,7 @@
             <figure class="stop__frame"><img src="img/fachada.jpg" alt="Fachada de Italian Street: puerta verde con marco de piedra, farolillos y olivos en maceteros negros" loading="lazy" width="1008" height="976" style="object-position: 62% 60%"></figure>
             <div class="stop__text">
               <span class="stop__n" aria-hidden="true">01</span>
-              <h3 class="stop__title">La puerta <em>verde</em></h3>
+              <h3 class="stop__title">La puerta verde</h3>
               <p>Piedra, farolillos y dos olivos a la entrada. Aquí empieza Italia.</p>
             </div>
           </article>
@@ -1174,7 +1164,7 @@
             <figure class="stop__frame"><img src="img/portada-movil.jpg" alt="Rótulo iluminado con el logo de Italian Street by Nacho García" loading="lazy" width="800" height="800"></figure>
             <div class="stop__text">
               <span class="stop__n" aria-hidden="true">02</span>
-              <h3 class="stop__title">El <em>rótulo</em></h3>
+              <h3 class="stop__title">El rótulo</h3>
               <p>Nuestro chef calavera, con la pala y el cortapizzas, se enciende cada noche.</p>
             </div>
           </article>
@@ -1183,7 +1173,7 @@
             <figure class="stop__frame"><img src="img/local-sala.jpg" alt="Sala de Italian Street: mesas de madera puestas, lámparas de cristal, baldas con vino y pared de piedra" loading="lazy" width="750" height="1000"></figure>
             <div class="stop__text">
               <span class="stop__n" aria-hidden="true">03</span>
-              <h3 class="stop__title">La <em>sala</em></h3>
+              <h3 class="stop__title">La sala</h3>
               <p>Verde oliva, piedra y madera. Mesas largas bajo lámparas de cristal, como en una trattoria de barrio.</p>
             </div>
           </article>
@@ -1192,7 +1182,7 @@
             <figure class="stop__frame"><img src="img/local-baldas.jpg" alt="Baldas de madera con vino italiano, tarros de pasta, una Vespa roja en miniatura y un mapa de Italia" loading="lazy" width="750" height="1000"></figure>
             <div class="stop__text">
               <span class="stop__n" aria-hidden="true">04</span>
-              <h3 class="stop__title">Las <em>baldas</em></h3>
+              <h3 class="stop__title">Las baldas</h3>
               <p>Vino italiano, tarros de pasta, una Vespa roja y el mapa de Italia: la despensa a la vista.</p>
             </div>
           </article>
@@ -1201,7 +1191,7 @@
             <figure class="stop__frame"><img src="img/local-mesa.jpg" alt="Mesa de madera puesta con platos, copas y manteles verdes junto a la pared de piedra" loading="lazy" width="750" height="1000"></figure>
             <div class="stop__text">
               <span class="stop__n" aria-hidden="true">05</span>
-              <h3 class="stop__title">Tu <em>mesa</em></h3>
+              <h3 class="stop__title">Tu mesa</h3>
               <p>Con amigos, en pareja o en familia: hay tronas para los más pequeños.</p>
             </div>
           </article>
@@ -1227,14 +1217,14 @@
 
     <!-- ============ RESEÑAS ============ -->
     <section class="section reviews" id="opiniones">
-      <div class="container reviews__inner reveal">
+      <div class="container reviews__inner">
         <div class="score">
           <span class="score__num">4,6</span>
           <span class="score__stars" aria-hidden="true">★★★★★</span>
           <span class="score__meta">40 reseñas en Google</span>
         </div>
         <div class="reviews__text">
-          <h2 class="section__title section__title--light">Grazie <em>mille!</em></h2>
+          <h2 class="section__title section__title--light">Lo que dicen nuestros clientes</h2>
           <p>¿Ya has venido? Tu opinión nos ayuda muchísimo a que nos conozcan más personas.</p>
           <div class="reviews__actions">
             <a class="btn btn--gold btn--small" href="https://www.google.com/maps/search/?api=1&query=Italian+Street+Av.+Jane+Bowles+17+M%C3%A1laga" target="_blank" rel="noopener">Déjanos tu reseña en Google</a>
@@ -1250,9 +1240,8 @@
     <!-- ============ VISÍTANOS ============ -->
     <section class="section visit" id="visitanos">
       <div class="container visit__grid">
-        <div class="visit__info reveal">
-          <p class="kicker">Horario y reservas</p>
-          <h2 class="section__title">Te guardamos <em>mesa</em></h2>
+        <div class="visit__info">
+          <h2 class="section__title">Horario y reservas</h2>
           <p>Reservas solo por WhatsApp o por teléfono. Te recomendamos reservar con antelación, sobre todo los fines de semana.</p>
 
           <dl class="contact">
@@ -1269,7 +1258,7 @@
           </div>
         </div>
 
-        <div class="map reveal">
+        <div class="map">
           <iframe
             title="Mapa: Italian Street, Av. Jane Bowles 17, Málaga"
             src="https://www.google.com/maps?q=Av.+Jane+Bowles+17,+29011+M%C3%A1laga&output=embed"
@@ -1287,15 +1276,16 @@
       <p class="footer__by">by Nacho García</p>
       <p>Av. Jane Bowles, 17 · 29011 Málaga · <a href="tel:+34624253316">624 25 33 16</a></p>
       <p><a href="https://www.instagram.com/italianstreet_/" target="_blank" rel="noopener">Instagram @italianstreet_</a></p>
+      <p class="footer__legal"><a href="legal.html">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#cookies">Cookies</a></p>
       <p class="footer__small">© <span id="year"></span> Italian Street by Nacho García</p>
     </div>
   </footer>
 
   <!-- Barra fija en móvil -->
   <nav class="dock" aria-label="Acciones rápidas">
-    <a href="tel:+34624253316" data-reserve><span aria-hidden="true">☎</span> Reservar</a>
-    <a href="#carta"><span aria-hidden="true">☰</span> Carta</a>
-    <a href="https://www.google.com/maps/dir/?api=1&destination=Italian+Street+Av.+Jane+Bowles+17+29011+M%C3%A1laga" target="_blank" rel="noopener"><span aria-hidden="true">➤</span> Llegar</a>
+    <a href="tel:+34624253316" data-reserve><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Reservar</a>
+    <a href="#carta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2 5v1.6h8V7zm0 4v1.6h8V11zm0 4v1.6h5V15z"/></svg>Carta</a>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=Italian+Street+Av.+Jane+Bowles+17+29011+M%C3%A1laga" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Llegar</a>
   </nav>
 
   <!-- ============ RESERVAR: WhatsApp o teléfono ============ -->

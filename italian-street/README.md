@@ -25,6 +25,7 @@ Se cambian sin tocar el diseño, de dos formas (instrucciones en `js/sugerencias
 
 ## Publicación · lista de tareas
 - [ ] Visto bueno del cliente (vegetarianos y picantes, WhatsApp 624 25 33 16, precios, horario, origen de las salsas del mapa).
+- [ ] Rellenar los datos del titular en `legal.html` (nombre o razón social, NIF, correo) — obligatorio por la LSSI.
 - [ ] Netlify conectado al repositorio (rama `claude/stoic-hawking-lg259l`, configuración en `netlify.toml`).
 - [ ] Comprar el dominio (propuesta: italianstreetmalaga.es) y conectarlo a Netlify.
 - [ ] Con el dominio: añadir `canonical` y `og:url`, crear `sitemap.xml` y la línea `Sitemap:` en `robots.txt`.

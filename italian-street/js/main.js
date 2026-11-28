@@ -144,7 +144,7 @@ function hl(text) {
 
 const tags = (item) =>
   (item.v ? '<span class="veg" title="Vegetariano" aria-label="vegetariano">V</span>' : '') +
-  (item.hot ? '<span class="hot" title="Picante" aria-label="picante">🌶</span>' : '');
+  (item.hot ? '<span class="hot" title="Picante" aria-label="picante"><svg class="ico-hot" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-.4 1.3-1.3 2.1-2.6 2.4 1.1.6 1.7 1.6 1.7 2.9C15.6 14 10.8 19 4.5 20.5c-.8.2-.9 1.2-.1 1.4C12.6 24 21 17.6 20.6 9.6c-.1-1.7-1-3-2.4-3.6.1-1-.3-2-1-2.9z"/><path d="M14.3 2.1c.9.3 1.5 1 1.6 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>' : '');
 
 const alText = (al) => (al && al.length ? al.map((a) => ALLERGENS[a]).join(' · ') : '');
 
