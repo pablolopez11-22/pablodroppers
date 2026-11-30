@@ -1028,6 +1028,25 @@
       </div>
     </section>
 
+    <!-- ============ DAL FORNO: fotos y vídeos de platos (se rellena en js/platos.js) ============ -->
+    <section class="section df" id="platos" aria-labelledby="dfTitle" hidden>
+      <div class="container">
+        <header class="df__head">
+          <div>
+            <p class="kicker">Dal forno</p>
+            <h2 class="section__title" id="dfTitle">Recién salidos del <em>horno</em></h2>
+            <p class="df__sub">Algunos de nuestros platos favoritos. Toca uno para verlo de cerca.</p>
+          </div>
+          <div class="df__arrows">
+            <button class="tour__btn" type="button" id="dfPrev" aria-label="Plato anterior">←</button>
+            <button class="tour__btn" type="button" id="dfNext" aria-label="Plato siguiente">→</button>
+          </div>
+        </header>
+      </div>
+      <ul class="df__track" id="dfTrack"></ul>
+      <div class="df__dots" id="dfDots" aria-hidden="true"></div>
+    </section>
+
     <!-- ============ CARTA ============ -->
     <section class="section carta" id="carta">
       <div class="container">
@@ -1296,6 +1315,24 @@
     <a href="https://www.google.com/maps/dir/?api=1&destination=Italian+Street+Av.+Jane+Bowles+17+29011+M%C3%A1laga" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Llegar</a>
   </nav>
 
+  <!-- ============ VISOR DE PLATOS (Dal forno) ============ -->
+  <dialog class="lb" id="lb" aria-labelledby="lbName">
+    <div class="lb__box">
+      <div class="lb__media" id="lbMedia"></div>
+      <div class="lb__info">
+        <p class="lb__cat" id="lbCat"></p>
+        <h2 class="lb__name" id="lbName"></h2>
+        <p class="lb__price" id="lbPrice"></p>
+        <p class="lb__desc" id="lbDesc"></p>
+        <p class="lb__al" id="lbAl"></p>
+        <button class="btn btn--gold lb__go" type="button" id="lbGo">Ver en la carta</button>
+      </div>
+      <button class="lb__close" type="button" data-close aria-label="Cerrar">×</button>
+      <button class="lb__nav lb__nav--prev" type="button" id="lbPrev" aria-label="Plato anterior">←</button>
+      <button class="lb__nav lb__nav--next" type="button" id="lbNext" aria-label="Plato siguiente">→</button>
+    </div>
+  </dialog>
+
   <!-- ============ RESERVAR: WhatsApp o teléfono ============ -->
   <dialog class="reserve" id="reserve" aria-labelledby="reserveTitle">
     <div class="reserve__box">
@@ -1320,6 +1357,7 @@
   </dialog>
 
   <script src="js/menu.js"></script>
+  <script src="js/platos.js"></script>
   <script src="js/main.js"></script>
   <script src="js/mapa.js"></script>
   <script src="js/sugerencias.js"></script>
@@ -1328,5 +1366,6 @@
   <script src="js/reservas.js"></script>
   <script src="js/local.js"></script>
   <script src="js/hero3d.js"></script>
+  <script src="js/dalforno.js"></script>
 </body>
 </html>

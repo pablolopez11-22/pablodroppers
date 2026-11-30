@@ -46,6 +46,16 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.clas
    CARTA
    ========================================================= */
 const menuState = { tab: MENU[0].id, query: '', veg: false, exclude: new Set() };
+
+// Cada plato sabe en qué sección está; los que tienen foto en «Dal forno» llevan icono de cámara
+MENU.forEach((c) => (c.featured ? [c.featured] : []).concat(c.items).forEach((it) => { it._cat = c.id; }));
+const dishKey = (cat, name) => cat + '--' + fold(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const CON_FOTO = new Set((typeof PLATOS !== 'undefined' ? PLATOS : []).map((p) => dishKey(p.seccion, p.plato)));
+const CAM_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 7.6 6.5H5A2 2 0 0 0 3 8.5v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2.6L15 4.5zM12 9a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 1.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z"/></svg>';
+const camHTML = (item) => {
+  const k = dishKey(item._cat, item.name);
+  return CON_FOTO.has(k) ? `<button type="button" class="dish__cam" data-foto="${k}" aria-label="Ver foto de ${esc(item.name)}">${CAM_SVG}</button>` : '';
+};
 const tabsEl = $('#tabs');
 const panelsEl = $('#menuPanels');
 const statusEl = $('#menuStatus');
@@ -154,9 +164,9 @@ function priceHTML(item) {
 }
 
 function dishHTML(item) {
-  return `<li class="dish">
+  return `<li class="dish" data-dish="${dishKey(item._cat, item.name)}">
     <div class="dish__row">
-      <h4 class="dish__name">${hl(item.name)} ${tags(item)}</h4>
+      <h4 class="dish__name">${hl(item.name)} ${tags(item)}${camHTML(item)}</h4>
       <span class="dish__dots" aria-hidden="true"></span>
       ${priceHTML(item)}
     </div>
@@ -166,10 +176,10 @@ function dishHTML(item) {
 }
 
 function featuredHTML(f) {
-  return `<article class="featured">
+  return `<article class="featured" data-dish="${dishKey(f._cat, f.name)}">
     <p class="featured__label">★ ${esc(f.label)}</p>
     <div class="dish__row">
-      <h4 class="featured__name">${hl(f.name)} ${tags(f)}</h4>
+      <h4 class="featured__name">${hl(f.name)} ${tags(f)}${camHTML(f)}</h4>
       <span class="featured__price">${euro(f.price)}</span>
     </div>
     <p class="featured__desc">${hl(f.desc)}</p>

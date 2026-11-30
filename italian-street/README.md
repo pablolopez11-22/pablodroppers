@@ -34,3 +34,8 @@ Se cambian sin tocar el diseño, de dos formas (instrucciones en `js/sugerencias
 - [ ] Poner el enlace de la web en la ficha de Google Maps y en la biografía de Instagram.
 - [ ] Revisar que la oferta de pizzas a 10 € siga vigente (`OFERTA_ACTIVA` en `js/oferta.js`).
 - [ ] (Opcional) Conectar la hoja de Google de sugerencias (`HOJA_CSV` en `js/sugerencias.js`).
+
+## «Dal forno» (fotos y vídeos de platos)
+- Archivos en `img/platos/`; lista en `js/platos.js` (sección + nombre exacto de la carta). Recomendado: 6 platos.
+- Los vídeos: 5–10 s, en vertical, comprimidos (mp4) con una foto `poster`.
+- Sin platos en la lista, la sección no se muestra.
