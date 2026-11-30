@@ -23,6 +23,7 @@
   section.hidden = false;
 
   var precio = function (d) { return d.price != null ? euro(d.price) : d.prices.map(function (x) { return x[0] + ' ' + euro(x[1]); }).join(' · '); };
+  var precioCorto = function (d) { return d.price != null ? euro(d.price) : 'desde ' + euro(Math.min.apply(null, d.prices.map(function (x) { return x[1]; }))); };
   var frase = function (it) {
     if (it.p.frase) return it.p.frase;
     var d = it.dish.desc.replace(/^Base (de [^,]+|blanca)(, )?/i, '');
@@ -41,7 +42,7 @@
   track.innerHTML = items.map(function (it, i) {
     return '<li class="dfc"><button type="button" class="dfc__btn" data-i="' + i + '" aria-label="' + esc(it.dish.name) + ', ' + precio(it.dish) + '. Ver de cerca">' +
       '<span class="dfc__media">' + mediaHTML(it.p, false) + (it.p.video ? '<span class="dfc__badge" aria-hidden="true">▶</span>' : '') + '</span>' +
-      '<span class="dfc__cap"><span class="dfc__row"><b class="dfc__name">' + esc(it.dish.name) + '</b><span class="dfc__price">' + precio(it.dish) + '</span></span>' +
+      '<span class="dfc__cap"><span class="dfc__row"><b class="dfc__name">' + esc(it.dish.name) + '</b><span class="dfc__price">' + precioCorto(it.dish) + '</span></span>' +
       '<span class="dfc__txt">' + esc(frase(it)) + '</span></span></button></li>';
   }).join('');
   var cards = [].slice.call(track.querySelectorAll('.dfc'));
