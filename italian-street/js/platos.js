@@ -17,6 +17,7 @@
 const PLATOS = [
   { seccion: 'pizzas',    plato: 'Emiliana',   foto: 'img/platos/emiliana.jpg', frase: 'Mortadela, burrata, crema de pistacho y ricotta. La especialidad de la casa.' },
   { seccion: 'pizzas',    plato: 'Prosciutto', foto: 'img/platos/prosciutto.jpg' },
+  { seccion: 'pasta',     plato: 'Pesto Verde', foto: 'img/platos/pesto-verde.jpg', frase: 'Pesto verde con mini burratina cremosa y pecorino romano.' },
   { seccion: 'antipasti', plato: 'Tabla Mixta de Quesos y Embutidos', foto: 'img/platos/tabla-mixta.jpg', frase: 'Quesos y embutidos italianos para compartir.' },
   { seccion: 'insalate',  plato: 'Caprese',    foto: 'img/platos/caprese.jpg' },
   { seccion: 'dolci',     plato: 'Pizza Dolce Street', foto: 'img/platos/dolce-nutella.jpg', frase: 'Masa artesanal con crema de Nutella, para compartir.' },
