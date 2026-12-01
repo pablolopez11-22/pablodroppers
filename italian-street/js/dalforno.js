@@ -19,8 +19,10 @@
     if (!dish) { console.warn('Dal forno: no encuentro «' + p.plato + '» en ' + p.seccion); return null; }
     return { p: p, dish: dish, cat: cat, key: dishKey(cat.id, dish.name) };
   }).filter(Boolean);
-  if (!items.length) return;            // sin fotos, la sección no se muestra
-  section.hidden = false;
+  // En el carrusel solo los destacados; el visor recorre todas las fotos
+  var destacados = items.filter(function (it) { return it.p.destacado; });
+  if (!items.length) return;
+  section.hidden = !destacados.length;
 
   var precio = function (d) { return d.price != null ? euro(d.price) : d.prices.map(function (x) { return x[0] + ' ' + euro(x[1]); }).join(' · '); };
   var precioCorto = function (d) { return d.price != null ? euro(d.price) : 'desde ' + euro(Math.min.apply(null, d.prices.map(function (x) { return x[1]; }))); };
@@ -39,13 +41,15 @@
   }
 
   // ---------- Carrusel ----------
-  track.innerHTML = items.map(function (it, i) {
+  track.innerHTML = destacados.map(function (it) {
+    var i = items.indexOf(it);
     return '<li class="dfc"><button type="button" class="dfc__btn" data-i="' + i + '" aria-label="' + esc(it.dish.name) + ', ' + precio(it.dish) + '. Ver de cerca">' +
       '<span class="dfc__media">' + mediaHTML(it.p, false) + (it.p.video ? '<span class="dfc__badge" aria-hidden="true">▶</span>' : '') + '</span>' +
       '<span class="dfc__cap"><span class="dfc__row"><b class="dfc__name">' + esc(it.dish.name) + '</b><span class="dfc__price">' + precioCorto(it.dish) + '</span></span>' +
       '<span class="dfc__txt">' + esc(frase(it)) + '</span></span></button></li>';
   }).join('');
   var cards = [].slice.call(track.querySelectorAll('.dfc'));
+  if (!cards.length) cards = [document.createElement('li')];
   var dots = document.getElementById('dfDots');
   dots.innerHTML = cards.map(function () { return '<span></span>'; }).join('');
 
@@ -134,7 +138,7 @@
   });
   // Icono de cámara en la carta
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('.dish__cam'); if (!b) return;
+    var b = e.target.closest('.dish__cam, .dish__thumb'); if (!b) return;
     var i = items.findIndex(function (it) { return it.key === b.dataset.foto; });
     if (i > -1) open(i, b);
   });
