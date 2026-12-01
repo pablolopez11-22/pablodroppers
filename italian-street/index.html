@@ -1117,6 +1117,26 @@
       </div>
     </section>
 
+    <!-- ============ EN LA COCINA: vídeo del flambeado ============ -->
+    <section class="kitchen" id="cocina" aria-labelledby="kitchenTitle">
+      <div class="container kitchen__grid">
+        <div class="kitchen__text">
+          <p class="kicker kicker--light">En la cocina</p>
+          <h2 class="section__title section__title--light" id="kitchenTitle">Al <em>fuoco</em>, al momento</h2>
+          <p class="kitchen__lead">Nada espera en una bandeja. Cada salsa se saltea y se flambea en la sartén cuando la pides, en una cocina a la vista de la barra.</p>
+          <ul class="kitchen__facts">
+            <li><b>Pasta fresca</b> siempre al dente</li>
+            <li><b>Salsas</b> hechas al momento</li>
+            <li><b>Masa</b> de fermentación lenta</li>
+          </ul>
+        </div>
+        <figure class="kitchen__frame">
+          <video class="kitchen__video" id="kitchenVideo" src="img/cocina.mp4" poster="img/cocina.jpg" muted loop playsinline preload="none" aria-label="Vídeo: una sartén flambeando en la cocina de Italian Street"></video>
+          <figcaption class="kitchen__cap">Flambeado en directo</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- ============ CREA TU PASTA ============ -->
     <section class="section crea" id="crea">
       <div class="container">
@@ -1385,5 +1405,16 @@
   <script src="js/local.js"></script>
   <script src="js/hero3d.js"></script>
   <script src="js/dalforno.js"></script>
+  <script>
+    /* Vídeo de la cocina: solo se reproduce mientras se ve */
+    (function () {
+      var v = document.getElementById('kitchenVideo');
+      if (!v || !('IntersectionObserver' in window)) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.preload = 'metadata'; return; }
+      new IntersectionObserver(function (en) {
+        en.forEach(function (e) { if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+      }, { threshold: .35 }).observe(v);
+    })();
+  </script>
 </body>
 </html>

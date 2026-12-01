@@ -700,6 +700,34 @@ html:not(.js) .header, .header.is-solid { background: rgba(28,40,32,.96); backdr
   .sitem__desc { font-size: 19px; }
 }
 
+/* ---------- En la cocina: vídeo del flambeado ---------- */
+.kitchen {
+  position: relative; overflow: hidden; color: var(--cream); padding: clamp(72px, 10vw, 120px) 0;
+  background: radial-gradient(ellipse 50% 70% at 75% 50%, rgba(255,140,40,.16), transparent 70%), #0f0b07;
+}
+.kitchen__grid { display: grid; grid-template-columns: 1fr auto; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.kitchen__lead { margin: 20px 0 0; max-width: 460px; font-size: 18px; color: #d9cfbd; }
+.kitchen__facts { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 12px; max-width: 420px; }
+.kitchen__facts li { padding: 12px 0; border-top: 1px solid rgba(227,200,140,.22); color: #c9bfab; font-size: 15px; }
+.kitchen__facts b { color: #fff; font-weight: 700; margin-right: 6px; }
+.kitchen__frame {
+  position: relative; margin: 0; width: min(380px, 36vw); aspect-ratio: 576 / 884; border-radius: 200px 200px 22px 22px; overflow: hidden;
+  border: 1px solid rgba(201,162,90,.55); background: #000;
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.9), 0 0 80px -10px rgba(255,140,40,.35);
+}
+.kitchen__frame::after { content: ""; position: absolute; inset: 8px; border-radius: inherit; border: 1px solid rgba(227,200,140,.35); pointer-events: none; }
+.kitchen__video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kitchen__cap {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+  background: rgba(15,11,7,.6); backdrop-filter: blur(6px); color: var(--cream); font: 600 12px/1 var(--font-body); letter-spacing: .04em;
+  display: flex; align-items: center; gap: 7px;
+}
+.kitchen__cap::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ff6a3d; box-shadow: 0 0 8px #ff6a3d; }
+@media (max-width: 760px) {
+  .kitchen__grid { grid-template-columns: 1fr; }
+  .kitchen__frame { order: -1; width: min(78vw, 300px); justify-self: center; }
+}
+
 /* ---------- Crea tu pasta ---------- */
 .crea { background: var(--green); color: var(--cream); position: relative; overflow: hidden; }
 .crea::before {
