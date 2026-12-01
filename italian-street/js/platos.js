@@ -22,4 +22,6 @@ const PLATOS = [
   { seccion: 'antipasti', plato: 'Tabla Mixta de Quesos y Embutidos', foto: 'img/platos/tabla-mixta.jpg', frase: 'Quesos y embutidos italianos para compartir.', destacado: true },
   { seccion: 'insalate',  plato: 'Caprese',    foto: 'img/platos/caprese.jpg', destacado: true },
   { seccion: 'dolci',     plato: 'Pizza Dolce Street', foto: 'img/platos/dolce-nutella.jpg', frase: 'Masa artesanal con crema de Nutella, para compartir.', destacado: true },
+  // Solo en la carta (miniatura)
+  { seccion: 'pizzas',    plato: 'Basilico',   foto: 'img/platos/basilico.jpg' },
 ];
