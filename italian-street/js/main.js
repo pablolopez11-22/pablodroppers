@@ -168,7 +168,7 @@ function dishHTML(item) {
   const k = dishKey(item._cat, item.name);
   const foto = FOTO_DE.get(k);
   // Si el plato tiene foto, se muestra una miniatura que la abre en grande
-  const thumb = foto ? `<button type="button" class="dish__thumb" data-foto="${k}" aria-label="Ver foto de ${esc(item.name)}"><img src="${foto}" alt="" loading="lazy" decoding="async" width="72" height="72"></button>` : '';
+  const thumb = foto ? `<button type="button" class="dish__thumb" data-foto="${k}" aria-label="Ver foto de ${esc(item.name)}"><img src="${foto}" alt="" loading="lazy" decoding="async" width="72" height="72"><span class="dish__zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.2 4.2-1.4 1.4-4.2-4.2A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zm1 2.5v2h2v2h-2v2h-2v-2h-2v-2h2v-2z"/></svg></span></button>` : '';
   return `<li class="dish${foto ? ' dish--photo' : ''}" data-dish="${k}">
     ${thumb}<div class="dish__body">
     <div class="dish__row">

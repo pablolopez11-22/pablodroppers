@@ -633,6 +633,28 @@ html:not(.js) .header, .header.is-solid { background: rgba(28,40,32,.96); backdr
 .dish__thumb:hover img { transform: scale(1.08); }
 @media (max-width: 560px) { .dish--photo { grid-template-columns: 60px minmax(0, 1fr); gap: 12px; } .dish__thumb { width: 60px; height: 60px; border-radius: 14px; } }
 
+/* Pistas de que las fotos se abren */
+.dish__thumb { position: relative; }
+.dish__zoom {
+  position: absolute; right: 4px; bottom: 4px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(28,40,32,.85); color: var(--gold-light); box-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+.dish__zoom svg { width: 13px; height: 13px; fill: currentColor; }
+.dish__thumb:hover .dish__zoom { background: var(--gold); color: var(--green); }
+.photo-hint {
+  display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 6px; font-size: 13px; color: var(--ink-soft);
+}
+.photo-hint__ico { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: var(--gold-light); flex: none; }
+.photo-hint__ico svg { width: 14px; height: 14px; fill: currentColor; }
+.dfc__open {
+  position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px;
+  background: rgba(20,14,8,.6); color: #fff; font: 600 12px/1 var(--font-body); backdrop-filter: blur(6px); transition: background-color .2s ease;
+}
+.dfc__open svg { width: 13px; height: 13px; fill: currentColor; }
+.dfc__open b { font-weight: 600; }
+.dfc__btn:hover .dfc__open { background: var(--gold); color: var(--green); }
+@media (max-width: 560px) { .dish__zoom { width: 20px; height: 20px; right: 3px; bottom: 3px; } .dish__zoom svg { width: 12px; height: 12px; } }
+
 /* Icono de cámara en los platos de la carta que tienen foto */
 .dish__cam {
   display: inline-grid; place-items: center; width: 26px; height: 26px; margin-left: 2px; padding: 0; border-radius: 50%;

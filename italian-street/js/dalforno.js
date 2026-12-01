@@ -19,6 +19,7 @@
     if (!dish) { console.warn('Dal forno: no encuentro «' + p.plato + '» en ' + p.seccion); return null; }
     return { p: p, dish: dish, cat: cat, key: dishKey(cat.id, dish.name) };
   }).filter(Boolean);
+  var hint = document.getElementById('photoHint'); if (hint && items.length) hint.hidden = false;
   // En el carrusel solo los destacados; el visor recorre todas las fotos
   var destacados = items.filter(function (it) { return it.p.destacado; });
   if (!items.length) return;
@@ -44,7 +45,7 @@
   track.innerHTML = destacados.map(function (it) {
     var i = items.indexOf(it);
     return '<li class="dfc"><button type="button" class="dfc__btn" data-i="' + i + '" aria-label="' + esc(it.dish.name) + ', ' + precio(it.dish) + '. Ver de cerca">' +
-      '<span class="dfc__media">' + mediaHTML(it.p, false) + (it.p.video ? '<span class="dfc__badge" aria-hidden="true">▶</span>' : '') + '</span>' +
+      '<span class="dfc__media">' + mediaHTML(it.p, false) + (it.p.video ? '<span class="dfc__badge" aria-hidden="true">▶</span>' : '') + '<span class="dfc__open" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H7.4l3.3 3.3-1.4 1.4L6 7.4V10H4zm10 0h6v6h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H14zM4 14h2v2.6l3.3-3.3 1.4 1.4L7.4 18H10v2H4zm14 0h2v6h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3z"/></svg><b>Ver</b></span></span>' +
       '<span class="dfc__cap"><span class="dfc__row"><b class="dfc__name">' + esc(it.dish.name) + '</b><span class="dfc__price">' + precioCorto(it.dish) + '</span></span>' +
       '<span class="dfc__txt">' + esc(frase(it)) + '</span></span></button></li>';
   }).join('');
