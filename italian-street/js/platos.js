@@ -24,4 +24,8 @@ const PLATOS = [
   { seccion: 'dolci',     plato: 'Pizza Dolce Street', foto: 'img/platos/dolce-nutella.jpg', frase: 'Masa artesanal con crema de Nutella, para compartir.', destacado: true },
   // Solo en la carta (miniatura)
   { seccion: 'pizzas',    plato: 'Basilico',   foto: 'img/platos/basilico.jpg' },
+  { seccion: 'pizzas',    plato: 'Gaucha',     foto: 'img/platos/gaucha.jpg' },
+  { seccion: 'pizzas',    plato: 'Carbonara',  foto: 'img/platos/carbonara-pizza.jpg' },
+  { seccion: 'pasta',     plato: 'Carbonara',  foto: 'img/platos/carbonara-pasta.jpg' },
+  { seccion: 'insalate',  plato: 'César Italian', foto: 'img/platos/cesar-italian.jpg' },
 ];
