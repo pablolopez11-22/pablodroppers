@@ -6,8 +6,8 @@
 (() => {
   const COLORS = {
     plataAlta: "#FFFFFF",
-    plataMedia: "#B2AEAD",
-    plataBaja: "#6E6C6C",
+    plataMedia: "#C9CED4",
+    plataBaja: "#8E959D",
     pelota: "#DED605",     // verde-amarillo de la pelota
     pelotaClara: "#F4F57A",
     oro: "#EEBF11",
@@ -256,7 +256,7 @@
     } else {
       g.fillStyle = COLORS.plataAlta;
       g.textAlign = "center";
-      g.font = `800 ${Math.round(6 * S)}px Archivo, sans-serif`;
+      g.font = `${Math.round(5 * S)}px Michroma, Manrope, sans-serif`;
       g.fillText("MP", X(0), Y(-8.4));
     }
   };
@@ -270,7 +270,7 @@
     g.scale(0.25, 0.25);
     g.fillStyle = "rgb(0,115,40)";
     g.fillRect(0, 0, W, H);
-    band(g, ...SILVER_BAND, "rgb(0,60,255)");
+    band(g, ...SILVER_BAND, "rgb(0,30,255)");
     band(g, ...BALL_BAND, "rgb(0,90,90)");
   }
 
@@ -307,7 +307,7 @@
     clearcoat: 1, clearcoatRoughness: 0.06,
   });
   const frameMat = new THREE.MeshPhysicalMaterial({
-    color: 0xc4c6c9, metalness: 1, roughness: 0.22, clearcoat: 0.6, clearcoatRoughness: 0.1,
+    color: 0xeef0f3, metalness: 1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05,
   });
   const foamMat = new THREE.MeshStandardMaterial({ color: 0xd9d8cf, roughness: 0.95 });
   const goldMat = new THREE.MeshPhysicalMaterial({ color: COLORS.oro, metalness: 0.85, roughness: 0.3, clearcoat: 0.5 });
