@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- PENDIENTE: nombre y ciudad -->
+  <title>Clases de pádel con Tu Nombre en Tu Ciudad</title>
+  <meta name="description" content="Clases de pádel particulares y en grupo en Tu Ciudad. Iniciación, perfeccionamiento y competición.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ CABECERA ============ -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-ball" aria-hidden="true"></span>
+        <!-- PENDIENTE: tu nombre -->
+        Tu Nombre <span class="brand-role">Pádel</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu">
+        <span class="sr-only">Abrir menú</span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav id="menu" class="nav" aria-label="Principal">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#clases">Clases</a>
+        <a href="#tarifas">Tarifas</a>
+        <a href="#galeria">Galería</a>
+        <a href="#donde">Dónde</a>
+        <a class="btn btn-ball btn-sm" href="#contacto">Reservar clase</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ PORTADA (pista de pádel) ============ -->
+    <section id="inicio" class="hero">
+      <!-- Pista horizontal (escritorio) -->
+      <svg class="court court-h" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="1" y="1" width="198" height="98" class="court-wall"/>
+        <line x1="30.5" y1="1" x2="30.5" y2="99"/>
+        <line x1="169.5" y1="1" x2="169.5" y2="99"/>
+        <line x1="30.5" y1="50" x2="169.5" y2="50"/>
+        <line x1="100" y1="0" x2="100" y2="100" class="court-net"/>
+      </svg>
+      <!-- Pista vertical (móvil) -->
+      <svg class="court court-v" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="1" y="1" width="98" height="198" class="court-wall"/>
+        <line x1="1" y1="30.5" x2="99" y2="30.5"/>
+        <line x1="1" y1="169.5" x2="99" y2="169.5"/>
+        <line x1="50" y1="30.5" x2="50" y2="169.5"/>
+        <line x1="0" y1="100" x2="100" y2="100" class="court-net"/>
+      </svg>
+      <span class="ball" aria-hidden="true"></span>
+
+      <div class="hero-grid">
+        <div class="hero-text">
+          <!-- PENDIENTE: ciudad / club -->
+          <h1>Clases de pádel en Tu&nbsp;Ciudad</h1>
+          <p class="hero-lead">
+            Particulares y en grupo, para todos los niveles. Aprende la técnica
+            correcta desde el primer día o da el salto a competición.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-ball" href="#contacto">Reservar una clase</a>
+            <a class="btn btn-ghost" href="#clases">Ver tipos de clase</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <!-- PENDIENTE: foto principal (img/hero.jpg, vertical, mín. 1200 px de alto) -->
+          <div class="ph ph-dark" data-label="Foto principal del profesor en pista"></div>
+          <!-- <img src="img/hero.jpg" alt="Tu Nombre dando clase en pista" width="900" height="1200"> -->
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ CIFRAS ============ -->
+    <section class="facts" aria-label="Datos del profesor">
+      <div class="wrap facts-row">
+        <!-- PENDIENTE: datos reales -->
+        <p><strong>X años</strong> enseñando pádel</p>
+        <p><strong>X alumnos</strong> han pasado por mis clases</p>
+        <p><strong>Titulación</strong> Monitor/Entrenador nacional</p>
+        <p><strong>Club</strong> Nombre del club</p>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <section id="sobre-mi" class="section">
+      <div class="wrap about">
+        <figure class="about-photo">
+          <!-- PENDIENTE: retrato (img/sobre-mi.jpg) -->
+          <div class="ph" data-label="Retrato del profesor"></div>
+        </figure>
+        <div class="about-text">
+          <h2>Sobre mí</h2>
+          <!-- PENDIENTE: tu historia -->
+          <p class="lead">
+            Soy Tu Nombre, profesor de pádel en Tu Ciudad. Aquí irá una presentación
+            breve: cómo empezaste, qué te gusta enseñar y qué te diferencia.
+          </p>
+          <p>
+            Un segundo párrafo con tu trayectoria como jugador y entrenador:
+            torneos, clubes en los que has trabajado, jugadores con los que has entrenado.
+          </p>
+          <h3>Formación y trayectoria</h3>
+          <ul class="checklist">
+            <li>Titulación oficial (por ejemplo, Monitor Nacional de Pádel FEP)</li>
+            <li>Experiencia: años y clubes</li>
+            <li>Logros como jugador</li>
+            <li>Idiomas en los que das clase</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CLASES ============ -->
+    <section id="clases" class="section section-alt">
+      <div class="wrap">
+        <h2>Clases</h2>
+        <p class="section-intro">Elige el formato que mejor encaja contigo. Todas incluyen bolas y material de entrenamiento.</p>
+
+        <!-- PENDIENTE: ajusta tipos, duración y tamaño de grupo -->
+        <div class="classes">
+          <article class="class-item">
+            <h3>Particular</h3>
+            <p>Tú y el profesor. El ritmo más rápido para corregir técnica y avanzar.</p>
+            <dl>
+              <div><dt>Duración</dt><dd>60 min</dd></div>
+              <div><dt>Alumnos</dt><dd>1</dd></div>
+              <div><dt>Nivel</dt><dd>Todos</dd></div>
+            </dl>
+          </article>
+          <article class="class-item">
+            <h3>Dobles</h3>
+            <p>Ideal para venir con tu pareja de juego y trabajar posicionamiento y estrategia.</p>
+            <dl>
+              <div><dt>Duración</dt><dd>60 min</dd></div>
+              <div><dt>Alumnos</dt><dd>2</dd></div>
+              <div><dt>Nivel</dt><dd>Todos</dd></div>
+            </dl>
+          </article>
+          <article class="class-item">
+            <h3>Grupo reducido</h3>
+            <p>Cuatro jugadores de nivel parecido. Ejercicios, situaciones de partido y juego.</p>
+            <dl>
+              <div><dt>Duración</dt><dd>90 min</dd></div>
+              <div><dt>Alumnos</dt><dd>3–4</dd></div>
+              <div><dt>Nivel</dt><dd>Por grupos</dd></div>
+            </dl>
+          </article>
+          <article class="class-item">
+            <h3>Niños y escuela</h3>
+            <p>Iniciación para peques y jóvenes, con juegos y progresión adaptada a la edad.</p>
+            <dl>
+              <div><dt>Duración</dt><dd>60 min</dd></div>
+              <div><dt>Edad</dt><dd>6–16 años</dd></div>
+              <div><dt>Nivel</dt><dd>Iniciación</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRIMERA CLASE (proceso) ============ -->
+    <section class="section">
+      <div class="wrap">
+        <h2>Cómo es tu primera clase</h2>
+        <ol class="steps">
+          <li>
+            <h3>Vemos tu nivel</h3>
+            <p>Peloteamos unos minutos para conocer tu juego y lo que quieres mejorar.</p>
+          </li>
+          <li>
+            <h3>Trabajamos un objetivo</h3>
+            <p>Elegimos un golpe o situación concreta y lo entrenamos con ejercicios.</p>
+          </li>
+          <li>
+            <h3>Te llevas un plan</h3>
+            <p>Al terminar te digo en qué centrarte las próximas semanas.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TARIFAS ============ -->
+    <section id="tarifas" class="section section-alt">
+      <div class="wrap">
+        <h2>Tarifas</h2>
+        <p class="section-intro">Precio por persona. La pista <!-- PENDIENTE: --> está incluida / no está incluida.</p>
+
+        <!-- PENDIENTE: precios reales -->
+        <table class="prices">
+          <thead>
+            <tr><th scope="col">Clase</th><th scope="col">Suelta</th><th scope="col">Bono 5 clases</th><th scope="col">Bono 10 clases</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Particular</th><td>00 €</td><td>000 €</td><td>000 €</td></tr>
+            <tr><th scope="row">Dobles</th><td>00 €</td><td>000 €</td><td>000 €</td></tr>
+            <tr><th scope="row">Grupo reducido</th><td>00 €</td><td>000 €</td><td>000 €</td></tr>
+            <tr><th scope="row">Niños (mensual)</th><td colspan="3">00 € al mes, 1 día por semana</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Los bonos caducan a los X meses. Cancelaciones con 24 h de antelación.</p>
+      </div>
+    </section>
+
+    <!-- ============ GALERÍA ============ -->
+    <section id="galeria" class="section">
+      <div class="wrap">
+        <h2>Galería</h2>
+        <!-- PENDIENTE: sustituye cada .ph por <img src="img/galeria/01.jpg" alt="..."> -->
+        <div class="gallery">
+          <figure class="g-wide"><div class="ph" data-label="Foto horizontal: clase en grupo"></div></figure>
+          <figure class="g-tall"><div class="ph" data-label="Foto vertical: golpe / remate"></div></figure>
+          <figure><div class="ph" data-label="Foto: alumnos"></div></figure>
+          <figure><div class="ph" data-label="Foto: escuela de niños"></div></figure>
+          <figure class="g-wide"><div class="ph" data-label="Foto horizontal: torneo o club"></div></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OPINIONES ============ -->
+    <section id="opiniones" class="section section-alt">
+      <div class="wrap">
+        <h2>Lo que dicen mis alumnos</h2>
+        <!-- PENDIENTE: opiniones reales (con permiso del alumno) -->
+        <div class="quotes">
+          <blockquote>
+            <p>Aquí irá la opinión de un alumno. Dos o tres frases sobre qué ha mejorado y cómo son las clases.</p>
+            <footer>Nombre del alumno, nivel</footer>
+          </blockquote>
+          <blockquote>
+            <p>Segunda opinión. Mejor si es de alguien con un perfil distinto: un principiante, un niño, un jugador de competición.</p>
+            <footer>Nombre del alumno, nivel</footer>
+          </blockquote>
+          <blockquote>
+            <p>Tercera opinión. Puedes copiar reseñas de Google si las tienes.</p>
+            <footer>Nombre del alumno, nivel</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DÓNDE Y CUÁNDO ============ -->
+    <section id="donde" class="section">
+      <div class="wrap where">
+        <div>
+          <h2>Dónde y cuándo</h2>
+          <!-- PENDIENTE: club, dirección y horarios -->
+          <h3>Nombre del club</h3>
+          <address>Calle Ejemplo 00<br>00000 Tu Ciudad</address>
+          <h3>Horario de clases</h3>
+          <dl class="hours">
+            <div><dt>Lunes a viernes</dt><dd>09:00 – 22:00</dd></div>
+            <div><dt>Sábados</dt><dd>09:00 – 14:00</dd></div>
+            <div><dt>Domingos</dt><dd>Cerrado</dd></div>
+          </dl>
+        </div>
+        <div class="map">
+          <!-- PENDIENTE: pega aquí el iframe de Google Maps (Compartir → Insertar un mapa) -->
+          <div class="ph" data-label="Mapa de Google Maps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section id="contacto" class="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <h2>Reserva tu clase</h2>
+          <p class="lead">Cuéntame tu nivel y qué días te vienen bien. Te contesto por WhatsApp.</p>
+          <!-- PENDIENTE: datos de contacto -->
+          <ul class="contact-list">
+            <li><a href="tel:+34600000000">600 000 000</a></li>
+            <li><a href="mailto:correo@ejemplo.com">correo@ejemplo.com</a></li>
+            <li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+
+        <form class="form" id="reserva-form" novalidate>
+          <label>Nombre
+            <input name="nombre" type="text" autocomplete="name" required>
+          </label>
+          <label>Tipo de clase
+            <select name="clase">
+              <option>Particular</option>
+              <option>Dobles</option>
+              <option>Grupo reducido</option>
+              <option>Niños y escuela</option>
+              <option>Aún no lo sé</option>
+            </select>
+          </label>
+          <label>Tu nivel
+            <select name="nivel">
+              <option>Nunca he jugado</option>
+              <option>Iniciación</option>
+              <option>Intermedio</option>
+              <option>Avanzado / competición</option>
+            </select>
+          </label>
+          <label>Días y horas que te vienen bien
+            <textarea name="mensaje" rows="3" placeholder="Por ejemplo: martes y jueves por la tarde"></textarea>
+          </label>
+          <p class="form-error" id="form-error" role="alert" hidden>Escribe tu nombre para enviar la solicitud.</p>
+          <button class="btn btn-ball" type="submit">Enviar por WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year"></span> Tu Nombre, profesor de pádel</p>
+      <p><a href="#inicio">Volver arriba</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
