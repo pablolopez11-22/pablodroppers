@@ -20,7 +20,11 @@
   --muted: #A9AFB7;      /* gris plata */
 
   --font: "Manrope", system-ui, sans-serif;
-  --font-display: "Michroma", "Manrope", sans-serif; /* misma familia de letra que el logo */
+  --font-display: "Orbitron", "Manrope", sans-serif; /* letra ancha y gruesa, como la del logo */
+  /* relieve metálico: canto brillante arriba, grosor del metal debajo y sombra */
+  --emboss: drop-shadow(0 -1px 0 rgba(255,255,255,.55)) drop-shadow(0 1px 0 #5c636b)
+            drop-shadow(0 1px 0 #3f454c) drop-shadow(0 1px 0 #2b2f34) drop-shadow(0 6px 8px rgba(0,0,0,.85));
+  --emboss-sm: drop-shadow(0 -1px 0 rgba(255,255,255,.45)) drop-shadow(0 1px 0 #4a5057) drop-shadow(0 3px 4px rgba(0,0,0,.8));
   --wrap: 1180px;
   --gutter: clamp(16px, 4vw, 40px);
   --section: clamp(64px, 10vw, 128px);
@@ -43,7 +47,9 @@ a { color: inherit; }
 h1, h2, h3 { margin: 0; line-height: 1.05; }
 h1, h2 {
   font-family: var(--font-display);
-  font-weight: 400; letter-spacing: 0; line-height: 1.18;
+  font-weight: 800; letter-spacing: .01em; line-height: 1.2;
+  -webkit-text-stroke: .6px rgba(255,255,255,.45); /* filo brillante del bisel */
+  filter: var(--emboss);
   /* plata cromada como la M del logo: el degradado se repite en cada línea */
   background: var(--grad-silver) 0 0 / 100% 1lh;
   -webkit-background-clip: text; background-clip: text;
@@ -91,10 +97,12 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .brand {
   display: flex; align-items: center; gap: 12px;
-  font-family: var(--font-display); font-size: .95rem;
+  font-family: var(--font-display); font-size: .9rem; letter-spacing: .02em;
   text-decoration: none;
 }
 .brand-name {
+  font-weight: 800;
+  filter: var(--emboss-sm);
   background: var(--grad-silver-flat);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -131,7 +139,8 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .hero-inner { position: relative; z-index: 1; width: 100%; }
 .hero-text { max-width: 540px; }
 .hero h1 {
-  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  font-weight: 900;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
   line-height: 1.16;
   margin-bottom: .5em;
   text-wrap: balance;
@@ -202,12 +211,14 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .facts-row p { margin: 0; padding: 28px 20px 28px 0; font-size: .9375rem; color: var(--muted); }
 .facts-row p + p { padding-left: 24px; border-left: 1px solid var(--line); }
 .facts-row strong {
-  display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.15rem;
+  display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; letter-spacing: .01em;
+  filter: var(--emboss-sm);
   background: var(--grad-silver-flat);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: var(--text);
 }
 .facts-row strong::after {
+  filter: none;
   content: ""; display: block; width: 28px; height: 2px; margin: 8px 0 6px;
   background: var(--grad-ball);
 }
@@ -268,7 +279,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   width: 52px; height: 52px; border-radius: 50%;
   display: grid; place-items: center;
   background: var(--grad-ball); color: var(--black);
-  font-weight: 400; font-size: 1.25rem;
+  font-weight: 900; font-size: 1.2rem;
 }
 .steps h3 { margin-bottom: .5em; }
 .steps p { color: #C8C8C8; }
@@ -293,7 +304,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 }
 .trial h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: .3em; }
 .trial p { margin: 0; color: #C8C8C8; }
-.trial .trial-price { font-family: var(--font-display); font-size: 2rem; font-weight: 400; color: var(--ball); }
+.trial .trial-price { font-family: var(--font-display); font-size: 2rem; font-weight: 900; color: var(--ball); }
 .prices { width: 100%; border-collapse: collapse; }
 .prices th, .prices td { padding: 18px 20px; text-align: left; border-bottom: 1px solid var(--line); }
 .prices thead th { color: var(--muted); font-weight: 600; font-size: .9375rem; border-bottom-color: #555; }
@@ -340,7 +351,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 
 /* Contacto (bloque verde-dorado) */
 .contact { background: var(--grad-ball); color: var(--black); padding: var(--section) 0; }
-.contact h2 { background: none; -webkit-text-fill-color: currentColor; color: var(--black); }
+.contact h2 { background: none; -webkit-text-fill-color: currentColor; color: var(--black); -webkit-text-stroke: 0; filter: none; }
 .contact :focus-visible { outline-color: var(--black); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); }
 .contact-list { list-style: none; padding: 0; margin: 2em 0 0; font-size: 1.2rem; font-weight: 600; }
