@@ -602,7 +602,7 @@
     home.x += Math.sin(t * 1.3 + 1) * 1.2 * motion;
     home.y += Math.cos(t * 1.05) * 1.6 * motion;
 
-    const steps = 3, h = dt / steps;
+    const steps = Math.max(2, Math.ceil(dt * 180)), h = dt / steps; // pasos cortos: la pelota nunca atraviesa la pala
     for (let i = 0; i < steps; i++) {
       if (phase === "home") {
         // muelle suave que devuelve la pelota a su sitio
@@ -626,18 +626,21 @@
   };
 
   /* ---------- Bucle ---------- */
+  // El tiempo solo avanza mientras la pala está en pantalla: la entrada
+  // (giro + golpe de la pelota) se ve cuando el visitante llega a la sección.
   const clock = new THREE.Clock();
-  let visible = true;
+  let visible = false, started = false, t = 0;
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible) clock.getDelta();
-  }).observe(host);
+    if (entry.intersectionRatio >= 0.35) started = true;
+    clock.getDelta();
+  }, { threshold: [0, 0.35] }).observe(host);
 
   const tick = () => {
     requestAnimationFrame(tick);
-    if (!visible) return;
-    const dt = Math.min(clock.getDelta(), 1 / 30);
-    const t = clock.elapsedTime;
+    if (!visible || !started) return;
+    const dt = Math.min(clock.getDelta(), 1 / 15);
+    t += dt;
 
     if (!dragging) { userY += velY; velY *= 0.94; }
     prevMatrix.copy(racket.matrixWorld);

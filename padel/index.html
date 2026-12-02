@@ -73,22 +73,11 @@
 
     <!-- ============ PORTADA ============ -->
     <section id="inicio" class="hero">
-      <svg class="court court-h" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">
-        <rect x="1" y="1" width="198" height="98" class="court-wall"/>
-        <line x1="30.5" y1="1" x2="30.5" y2="99"/>
-        <line x1="169.5" y1="1" x2="169.5" y2="99"/>
-        <line x1="30.5" y1="50" x2="169.5" y2="50"/>
-        <line x1="100" y1="0" x2="100" y2="100" class="court-net"/>
-      </svg>
-      <svg class="court court-v" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
-        <rect x="1" y="1" width="98" height="198" class="court-wall"/>
-        <line x1="1" y1="30.5" x2="99" y2="30.5"/>
-        <line x1="1" y1="169.5" x2="99" y2="169.5"/>
-        <line x1="50" y1="30.5" x2="50" y2="169.5"/>
-        <line x1="0" y1="100" x2="100" y2="100" class="court-net"/>
-      </svg>
-
-      <div class="hero-grid">
+      <div class="hero-photo">
+        <img src="img/matias-remate.webp" alt="Matías Pereira preparando un remate en la pista"
+             width="1086" height="1448" fetchpriority="high">
+      </div>
+      <div class="wrap hero-inner">
         <div class="hero-text">
           <h1>Clases de pádel en Málaga</h1>
           <p class="hero-lead">
@@ -108,12 +97,6 @@
             <li><strong>Monitor titulado</strong> por la FEP</li>
           </ul>
         </div>
-
-        <!-- Pala 3D: se dibuja con js/racket.js (colores al principio del archivo) -->
-        <div class="hero-visual" id="racket-3d" tabindex="0" role="img"
-             aria-label="Pala de pádel en 3D con el logo de Matías Pereira. Usa las flechas izquierda y derecha para girarla.">
-          <p class="hero-hint" aria-hidden="true">Arrastra para girar la pala</p>
-        </div>
       </div>
     </section>
 
@@ -129,8 +112,9 @@
     </section>
 
     <!-- ============ POR QUÉ ============ -->
-    <section class="section">
-      <div class="wrap">
+    <section class="section why">
+      <div class="wrap why-grid">
+        <div>
         <h2>Por qué entrenar conmigo</h2>
         <!-- PENDIENTE: confirma o cambia cada punto (por ejemplo, si no haces vídeo-análisis) -->
         <ul class="benefits">
@@ -151,6 +135,13 @@
             <p>Mañanas, tardes y fines de semana. Reservas y cambios por WhatsApp, sin llamadas.</p>
           </li>
         </ul>
+        </div>
+
+        <!-- Pala 3D: se dibuja con js/racket.js (colores al principio del archivo) -->
+        <div class="racket-stage" id="racket-3d" tabindex="0" role="img"
+             aria-label="Pala de pádel en 3D con el logo de Matías Pereira. Usa las flechas izquierda y derecha para girarla.">
+          <p class="racket-hint" aria-hidden="true">Arrastra para girar la pala</p>
+        </div>
       </div>
     </section>
 
@@ -206,8 +197,8 @@
     <section id="sobre-mi" class="section">
       <div class="wrap about">
         <figure class="about-photo">
-          <!-- PENDIENTE: retrato (img/sobre-mi.jpg) -->
-          <div class="ph" data-label="Retrato de Matías en pista"></div>
+          <img src="img/matias-reves.webp" alt="Matías Pereira golpeando un revés en la pista"
+               width="1086" height="1448" loading="lazy">
         </figure>
         <div class="about-text">
           <h2>Sobre mí</h2>

@@ -22,20 +22,22 @@ Abre `index.html` en el navegador para ver la web. Todo lo que falta está marca
 - [ ] Datos para el aviso legal: NIF y domicilio
 - [ ] Dominio de la web (por ejemplo, matiaspereirapadel.com)
 
-## Fotos que necesito
+## Fotos
 
-| Archivo | Dónde sale | Formato recomendado |
+Ya tengo:
+- [x] Logo (`img/logo-original.png` y versiones recortadas)
+- [x] Portada: Matías preparando un remate (`img/matias-remate.webp`)
+- [x] Sobre mí: Matías golpeando un revés (`img/matias-reves.webp`)
+
+Me faltan, para la galería "En pista" (5 fotos):
+
+| Archivo | Formato recomendado | Ideas |
 |---|---|---|
-| `img/sobre-mi.jpg` | Sobre mí | Vertical, retrato en pista |
-| `img/galeria/01.jpg` | Galería (ancha) | Horizontal |
-| `img/galeria/02.jpg` | Galería (alta) | Vertical |
-| `img/galeria/03.jpg` | Galería | Cualquiera |
-| `img/galeria/04.jpg` | Galería | Cualquiera |
-| `img/galeria/05.jpg` | Galería (ancha) | Horizontal |
-| `img/og.jpg` | Vista previa al compartir el enlace | 1200 × 630 px |
-| Logo (opcional) | Cabecera y pala 3D | SVG o PNG con fondo transparente |
-
-La portada ya no necesita foto: muestra una pala 3D con tus iniciales.
+| `img/galeria/01.jpg` | Horizontal | Clase en grupo |
+| `img/galeria/02.jpg` | Vertical | Golpe o remate |
+| `img/galeria/03.jpg` | Cualquiera | Alumnos |
+| `img/galeria/04.jpg` | Cualquiera | Escuela infantil |
+| `img/galeria/05.jpg` | Horizontal | Torneo o club |
 
 ## Estructura
 
@@ -45,7 +47,9 @@ padel/
 ├── legal.html          ← aviso legal y privacidad
 ├── css/styles.css      ← colores y diseño (paleta al principio del archivo)
 ├── js/main.js          ← número de WhatsApp (primera línea), menú y formulario
-├── js/racket.js        ← pala 3D (iniciales, nombre y colores en CONFIG)
+├── js/racket.js        ← pala 3D (colores al principio del archivo)
+├── js/logo-data.js     ← logo incrustado para la pala 3D
+├── tools/build-single.py ← genera la web en un solo archivo HTML
 ├── js/vendor/three.min.js  ← librería 3D (no tocar)
 └── img/                ← fotos
 ```
