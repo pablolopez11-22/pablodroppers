@@ -13,7 +13,6 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="Clases de pádel en Málaga con Matías Pereira">
   <meta property="og:description" content="Particulares y en grupo, para todos los niveles. Reserva tu clase por WhatsApp.">
-  <!-- PENDIENTE: imagen 1200×630 px -->
   <meta property="og:image" content="img/og.jpg">
 
   <!-- Datos para Google (ficha de negocio local) -->
@@ -38,7 +37,7 @@
   }
   </script>
 
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -52,7 +51,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#inicio">
-        <span class="brand-ball" aria-hidden="true"></span>
+        <img class="brand-logo" src="img/logo-mp.png" alt="" width="59" height="34">
         Matías Pereira <span class="brand-role">Pádel</span>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="menu">
@@ -110,9 +109,9 @@
           </ul>
         </div>
 
-        <!-- Pala 3D: se dibuja con js/racket.js (iniciales y colores en su CONFIG) -->
+        <!-- Pala 3D: se dibuja con js/racket.js (colores al principio del archivo) -->
         <div class="hero-visual" id="racket-3d" tabindex="0" role="img"
-             aria-label="Pala de pádel en 3D con las iniciales MP. Usa las flechas izquierda y derecha para girarla.">
+             aria-label="Pala de pádel en 3D con el logo de Matías Pereira. Usa las flechas izquierda y derecha para girarla.">
           <p class="hero-hint" aria-hidden="true">Arrastra para girar la pala</p>
         </div>
       </div>
@@ -437,7 +436,7 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <p class="footer-brand">Matías Pereira</p>
+        <img class="footer-logo" src="img/logo.png" alt="Matías Pereira" width="180" height="109">
         <p>Clases de pádel en Málaga</p>
       </div>
       <nav class="footer-nav" aria-label="Pie de página">
@@ -461,6 +460,7 @@
 
   <script src="js/main.js" defer></script>
   <script src="js/vendor/three.min.js" defer></script>
+  <script src="js/logo-data.js" defer></script>
   <script src="js/racket.js" defer></script>
 </body>
 </html>
