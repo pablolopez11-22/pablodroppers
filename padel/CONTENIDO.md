@@ -1,24 +1,22 @@
-# Web de Matías Pereira, clases de pádel en Málaga
+# Web de Matías Pereira, clases de pádel en Málaga y Benalmádena
 
 Abre `index.html` en el navegador para ver la web. Todo lo que falta está marcado en el código con `<!-- PENDIENTE -->`.
 
 ## Datos que necesito
 
 - [x] Nombre: Matías Pereira
-- [x] Ciudad: Málaga
-- [ ] Club(es) donde das clase y dirección (o enlace de Google Maps)
-- [ ] Teléfono / WhatsApp, correo e Instagram
-- [ ] Nota y número de reseñas en Google, y el enlace a tu ficha de Google
-- [ ] Titulación exacta (por ejemplo, Monitor Nacional FEP)
-- [ ] Cifras: años dando clases y número de alumnos
-- [ ] Tu historia para "Sobre mí" (2 párrafos) y tu formación/logros
-- [ ] Confirmar los 4 puntos de "Por qué entrenar conmigo" (¿haces vídeo-análisis?)
-- [ ] Tipos de clase: duración, nº de alumnos, nivel, edades
+- [x] Zonas: Málaga y Benalmádena
+- [x] Titulación: entrenador Nivel 1 de pádel por la FAP
+- [x] Instagram: @matiasp.padel
+- [x] Presentación ("Sobre mí") y método de entrenamiento
+- [ ] Club(es) o pistas donde das clase y dirección (o enlace de Google Maps)
+- [ ] Teléfono / WhatsApp y correo
+- [ ] Tipos de clase: duración, nº de alumnos, nivel, edades (¿das clases a niños?)
 - [ ] Precios: clase de prueba (¿la ofreces?), clase suelta y bonos; si la pista va incluida
 - [ ] Política de cancelación y validez de los bonos
 - [ ] Revisar las respuestas de "Preguntas frecuentes" (¿prestas pala?)
 - [ ] Horario de clases
-- [ ] 3 opiniones de alumnos (nombre y tipo de clase)
+- [ ] Opiniones de alumnos (la sección está oculta hasta tenerlas)
 - [ ] Datos para el aviso legal: NIF y domicilio
 - [ ] Dominio de la web (por ejemplo, matiaspereirapadel.com)
 
@@ -27,14 +25,14 @@ Abre `index.html` en el navegador para ver la web. Todo lo que falta está marca
 Ya tengo:
 - [x] Logo (`img/logo-original.png` y versiones recortadas)
 - [x] Portada: Matías preparando un remate (`img/matias-remate.webp`)
-- [x] Sobre mí: Matías golpeando un revés (`img/matias-reves.webp`)
+- [x] Sobre mí: retrato con la pala (`img/matias-retrato.webp`)
+- [x] Galería: Matías golpeando un revés (`img/matias-reves.webp`)
 
-Me faltan, para la galería "En pista" (5 fotos):
+Me faltan, para completar la galería "En pista":
 
 | Archivo | Formato recomendado | Ideas |
 |---|---|---|
 | `img/galeria/01.jpg` | Horizontal | Clase en grupo |
-| `img/galeria/02.jpg` | Vertical | Golpe o remate |
 | `img/galeria/03.jpg` | Cualquiera | Alumnos |
 | `img/galeria/04.jpg` | Cualquiera | Escuela infantil |
 | `img/galeria/05.jpg` | Horizontal | Torneo o club |
