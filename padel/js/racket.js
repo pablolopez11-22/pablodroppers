@@ -494,20 +494,27 @@
     stage.updateMatrixWorld(true);
   };
 
-  // Posición de reposo de la pelota: delante de la cara, arriba a la derecha,
-  // calculada con la pala en su pose de reposo
+  // Punto de impacto de la pelota, calculado con la pala en su pose de reposo.
+  // Después la pelota se queda botando sobre la cara de la pala (toquecitos)
+  // y la acompaña cuando se mueve o se gira: nunca se queda flotando en el aire.
   spin.rotation.set(REST.x, REST.y, REST.z);
   stage.position.set(0, 0, 0);
   stage.scale.setScalar(1);
   stage.updateMatrixWorld(true);
-  const homeLocal = new THREE.Vector3(12, 10.5, HALF_T + BALL_R + 3.5);
-  const BALL_HOME = racket.localToWorld(homeLocal.clone());
   const IMPACT = racket.localToWorld(new THREE.Vector3(3, 6, 0));
+  const BALL_HOME = racket.localToWorld(new THREE.Vector3(3, 7, HALF_T + BALL_R + 0.05));
+  const HOP_H = 7, HOP_T = 0.8; // altura (cm) y duración (s) de cada toque
+  const homeLocal = new THREE.Vector3();
 
   /* ---------- Física de la pelota ---------- */
   const ballPos = BALL_HOME.clone();
   const ballVel = new THREE.Vector3();
   let phase = reduceMotion ? "home" : "waiting"; // waiting → flight → home
+  let homeAt = 0;
+  let side = 1, flipAt = -1;     // cara donde bota la pelota (1: la del golpe) y salto de cara
+  const FLIP_T = 0.55;
+  let HEAD_TOP = 0;              // punto más alto de la cabeza sobre la vertical de la pelota
+  for (let y = 0; y < 80; y += 0.25) if (insidePoly(3, y)) HEAD_TOP = y;
   const LAUNCH_AT = 1.05, FLIGHT = 0.45;
   ball.visible = phase === "home";
   ball.position.copy(ballPos);
@@ -600,22 +607,48 @@
     }
 
     const motion = reduceMotion ? 0 : 1;
-    const home = v3.home.copy(BALL_HOME);
-    home.x += Math.sin(t * 1.3 + 1) * 1.2 * motion;
-    home.y += Math.cos(t * 1.05) * 1.6 * motion;
+    // sitio de la pelota: tocando la cara del logo,
+    // más la altura del bote (parábola, como una pelota que cae por gravedad)
+    const s = stage.scale.x;
+    const ph = (t % HOP_T) / HOP_T;
+    const hop = 4 * HOP_H * ph * (1 - ph) * motion;
+    const settled = phase === "home" && t - homeAt > 0.6;
+    // si giras la pala y su cara se aleja de la cámara, la pelota salta
+    // por encima de la cabeza a la cara que se ve
+    if (settled && flipAt < 0) {
+      const cam = racket.worldToLocal(v3.c.copy(camera.position)).normalize();
+      if (cam.z * side < -0.25) { side = -side; flipAt = t; }
+    }
+    const faceZ = HALF_T + (BALL_R + 0.05 + hop) / s;
+    let bx = 3 + Math.sin(t * 0.9) * 1.5 * motion, by = 7 + Math.cos(t * 0.7) * 1.5 * motion, bz = side * faceZ;
+    if (flipAt >= 0) {
+      const u = Math.min((t - flipAt) / FLIP_T, 1);
+      const e = u * u * (3 - 2 * u);
+      bz = THREE.MathUtils.lerp(-side * faceZ, side * faceZ, e);
+      by = THREE.MathUtils.lerp(by, HEAD_TOP + (BALL_R + 3) / s, Math.sqrt(Math.sin(Math.PI * u)));
+      if (u >= 1) flipAt = -1;
+    }
+    homeLocal.set(bx, by, bz);
+    const home = v3.home.copy(racket.localToWorld(homeLocal));
 
+    // ya asentada: la pelota va con la pala aunque se gire rápido
+    if (settled) {
+      ballVel.subVectors(home, ballPos).divideScalar(Math.max(dt, 1e-3));
+      ballPos.copy(home);
+    } else {
     const steps = Math.max(2, Math.ceil(dt * 180)), h = dt / steps; // pasos cortos: la pelota nunca atraviesa la pala
     for (let i = 0; i < steps; i++) {
       if (phase === "home") {
         // muelle suave que devuelve la pelota a su sitio
-        ballVel.addScaledVector(home.clone().sub(ballPos), 16 * h);
-        ballVel.multiplyScalar(1 - 3.2 * h);
+        ballVel.addScaledVector(v3.a.copy(home).sub(ballPos), 160 * h);
+        ballVel.multiplyScalar(1 - 16 * h);
       }
       if (ballVel.length() > 260) ballVel.setLength(260);
       ballPos.addScaledVector(ballVel, h);
-      if (collide(h) && phase === "flight") phase = "home";
+      if (collide(h) && phase === "flight") { phase = "home"; homeAt = t; }
     }
-    if (phase === "flight" && t > LAUNCH_AT + FLIGHT * 2.5) phase = "home";
+    }
+    if (phase === "flight" && t > LAUNCH_AT + FLIGHT * 2.5) { phase = "home"; homeAt = t; }
 
     ball.position.copy(ballPos);
     // giro de la pelota según su velocidad

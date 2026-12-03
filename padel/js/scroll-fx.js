@@ -145,7 +145,7 @@
   /* ---------- 4. Scroll sección a sección con ratón o trackpad ----------
      Cada gesto de la rueda lleva a la sección siguiente o a la anterior.
      Si una sección es más alta que la pantalla, primero se recorre entera.
-     (En móviles lo hace el propio navegador con scroll-snap, ver CSS.) */
+     (En móviles el scroll es libre, para poder pararse en cualquier parte.) */
   var header = document.querySelector(".site-header");
   if (snaps.length && window.matchMedia("(pointer: fine)").matches) {
     var locked = false, acc = 0, lastWheel = 0, settle = false;

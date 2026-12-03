@@ -738,15 +738,11 @@ h2 .spark-1 { left: 4%; top: 12%; }
 }
 
 /* =========================================================
-   SECCIONES A PANTALLA COMPLETA, CON SCROLL SECCIÓN A SECCIÓN
-   Cada sección ocupa la pantalla y el scroll se ajusta a la siguiente.
-   Si una sección es más alta que la pantalla, se puede recorrer entera.
+   SECCIONES A PANTALLA COMPLETA
+   En ordenador, cada gesto de la rueda lleva a la sección siguiente (scroll-fx.js).
+   En móvil el scroll es libre: así puedes pararte donde quieras
+   (por ejemplo, para girar la pala o ver la pista 3D).
    ========================================================= */
-@media (pointer: coarse) and (min-height: 500px) {
-  html { scroll-snap-type: y mandatory; }
-  .snap { scroll-snap-align: start; }
-  .site-footer { scroll-snap-align: end; }
-}
 .section.snap, .contact.snap {
   min-height: calc(100vh - var(--header-h));
   min-height: calc(100svh - var(--header-h));
