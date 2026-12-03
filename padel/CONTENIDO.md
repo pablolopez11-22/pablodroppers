@@ -18,6 +18,7 @@ Abre `index.html` en el navegador para ver la web. Todo lo que falta está marca
 - [ ] Horario de clases
 - [ ] Opiniones de alumnos (la sección está oculta hasta tenerlas)
 - [ ] Datos para el aviso legal: NIF y domicilio
+- [ ] Revisar los 4 ejercicios de la pista 3D (salida de pared, bandeja, volea, globo) y sus textos
 - [ ] Dominio de la web (por ejemplo, matiaspereirapadel.com)
 
 ## Fotos
@@ -45,8 +46,9 @@ padel/
 ├── legal.html          ← aviso legal y privacidad
 ├── css/styles.css      ← colores y diseño (paleta al principio del archivo)
 ├── js/main.js          ← número de WhatsApp (primera línea), menú y formulario
-├── js/scroll-fx.js     ← animaciones al hacer scroll (títulos, fotos, cinta de texto)
+├── js/scroll-fx.js     ← animaciones, scroll sección a sección, índice lateral y cursor
 ├── js/racket.js        ← pala 3D (colores al principio del archivo)
+├── js/court.js         ← pista 3D con los ejercicios (trayectorias en DRILLS)
 ├── js/logo-data.js     ← logo incrustado para la pala 3D
 ├── tools/build-single.py ← genera la web en un solo archivo HTML
 ├── js/vendor/three.min.js  ← librería 3D (no tocar)

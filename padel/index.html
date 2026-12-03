@@ -62,6 +62,7 @@
       </button>
       <nav id="menu" class="nav" aria-label="Principal">
         <a href="#metodo">Método</a>
+        <a href="#pista">Pista 3D</a>
         <a href="#clases">Clases</a>
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#tarifas">Tarifas</a>
@@ -74,13 +75,14 @@
   <main id="contenido">
 
     <!-- ============ PORTADA ============ -->
-    <section id="inicio" class="hero">
+    <section id="inicio" class="hero snap" data-label="Inicio">
       <div class="hero-photo">
         <img src="img/matias-remate.webp" alt="Matías Pereira preparando un remate en la pista"
              width="1086" height="1448" fetchpriority="high">
       </div>
-      <div class="wrap hero-inner">
+      <div class="hero-main">
         <div class="hero-text">
+          <p class="kicker">Entrenador de pádel · Nivel 1 FAP</p>
           <h1>Clases de <em>pádel</em> en Málaga y Benalmádena</h1>
           <p class="hero-lead">
             Correcciones personalizadas, ejercicios adaptados a tu nivel y táctica
@@ -94,34 +96,25 @@
             <li><strong>Entrenador titulado</strong> Nivel 1 FAP</li>
             <li><a href="https://www.instagram.com/matiasp.padel/" target="_blank" rel="noopener"><svg class="ig-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>@matiasp.padel</span></a></li>
           </ul>
+          <a class="scroll-cue" href="#metodo"><span class="cue-ball" aria-hidden="true"></span>Desliza para descubrir</a>
         </div>
       </div>
-    </section>
 
-    <!-- ============ CIFRAS ============ -->
-    <section class="facts" aria-label="Datos del profesor">
-      <div class="wrap facts-row">
-        <p><strong>Nivel 1 FAP</strong> entrenador titulado</p>
-        <p><strong>Málaga</strong> y Benalmádena</p>
-        <p><strong>Todos los niveles</strong> desde cero hasta competición</p>
-        <p><strong>A tu medida</strong> clases particulares y en grupo</p>
+      <!-- Cinta de texto en movimiento (decorativa) -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-row"><div class="marquee-track">
+          <span>Pádel</span><i></i><span>Málaga</span><i></i><span>Benalmádena</span><i></i><span>Nivel 1 FAP</span><i></i>
+          <span>Pádel</span><i></i><span>Málaga</span><i></i><span>Benalmádena</span><i></i><span>Nivel 1 FAP</span><i></i>
+        </div></div>
+        <div class="marquee-row marquee-outline"><div class="marquee-track">
+          <span>Todos los niveles</span><i></i><span>Técnica</span><i></i><span>Táctica</span><i></i><span>Confianza</span><i></i>
+          <span>Todos los niveles</span><i></i><span>Técnica</span><i></i><span>Táctica</span><i></i><span>Confianza</span><i></i>
+        </div></div>
       </div>
     </section>
 
-    <!-- Cinta de texto en movimiento (decorativa) -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-row"><div class="marquee-track">
-        <span>Pádel</span><i></i><span>Málaga</span><i></i><span>Benalmádena</span><i></i><span>Nivel 1 FAP</span><i></i><span>Todos los niveles</span><i></i>
-        <span>Pádel</span><i></i><span>Málaga</span><i></i><span>Benalmádena</span><i></i><span>Nivel 1 FAP</span><i></i><span>Todos los niveles</span><i></i>
-      </div></div>
-      <div class="marquee-row marquee-outline"><div class="marquee-track">
-        <span>Técnica</span><i></i><span>Táctica</span><i></i><span>Confianza</span><i></i><span>Disfrutar</span><i></i><span>Mejorar</span><i></i>
-        <span>Técnica</span><i></i><span>Táctica</span><i></i><span>Confianza</span><i></i><span>Disfrutar</span><i></i><span>Mejorar</span><i></i>
-      </div></div>
-    </div>
-
     <!-- ============ MÉTODO ============ -->
-    <section id="metodo" class="section why" data-num="01">
+    <section id="metodo" class="section why snap" data-num="01" data-label="Método">
       <div class="wrap why-grid">
         <div>
         <p class="kicker">Cómo entreno</p>
@@ -155,8 +148,39 @@
       </div>
     </section>
 
+    <!-- ============ PISTA 3D ============ -->
+    <section id="pista" class="section section-alt court-section snap" data-num="02" data-label="Pista 3D">
+      <div class="wrap court-grid">
+        <div class="court-copy">
+          <p class="kicker">Pista 3D</p>
+          <h2>Así entrenamos en pista</h2>
+          <p class="section-intro">Elige un ejercicio y mira cómo se mueve la bola. Arrastra para girar la pista.</p>
+          <!-- PENDIENTE: Matías puede cambiar los ejercicios y sus textos -->
+          <div class="drills" role="group" aria-label="Ejercicios">
+            <button class="drill is-active" type="button" data-drill="pared" aria-pressed="true"
+              data-title="Salida de pared" data-text="La bola bota, rebota en el cristal y la devuelves. Aprendes a leer el rebote y a esperar la bola sin precipitarte.">Salida de pared</button>
+            <button class="drill" type="button" data-drill="bandeja" aria-pressed="false"
+              data-title="Bandeja" data-text="Te lanzan un globo, das un paso atrás y golpeas por arriba con control para no perder la red.">Bandeja</button>
+            <button class="drill" type="button" data-drill="volea" aria-pressed="false"
+              data-title="Volea" data-text="Intercambios rápidos en la red: pala preparada, apoyos firmes y precisión en cada golpe.">Volea</button>
+            <button class="drill" type="button" data-drill="globo" aria-pressed="false"
+              data-title="Globo" data-text="Desde el fondo pasas la bola por encima del rival para obligarle a retroceder y ganar tú la red.">Globo</button>
+          </div>
+          <div class="drill-info" aria-live="polite">
+            <h3 id="drill-title">Salida de pared</h3>
+            <p id="drill-text">La bola bota, rebota en el cristal y la devuelves. Aprendes a leer el rebote y a esperar la bola sin precipitarte.</p>
+          </div>
+          <p class="court-legend"><span class="dot dot-s" aria-hidden="true"></span>Tú <span class="dot dot-c" aria-hidden="true"></span>Matías <span class="dot dot-b" aria-hidden="true"></span>Trayectoria de la bola</p>
+        </div>
+        <div class="court-stage" id="court-3d" tabindex="0" role="img"
+             aria-label="Pista de pádel en 3D con el ejercicio seleccionado. Usa las flechas izquierda y derecha para girarla.">
+          <p class="racket-hint" aria-hidden="true">Arrastra para girar la pista</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CLASES ============ -->
-    <section id="clases" class="section section-alt" data-num="02">
+    <section id="clases" class="section snap" data-num="03" data-label="Clases">
       <div class="wrap">
         <p class="kicker">Formatos</p>
         <h2>Clases</h2>
@@ -205,7 +229,7 @@
     </section>
 
     <!-- ============ SOBRE MÍ ============ -->
-    <section id="sobre-mi" class="section" data-num="03">
+    <section id="sobre-mi" class="section section-alt snap" data-num="04" data-label="Sobre mí">
       <div class="wrap about">
         <figure class="about-photo">
           <img src="img/matias-retrato.webp" alt="Matías Pereira sonriendo con su pala en la pista"
@@ -229,18 +253,8 @@
             <li>Clases en Málaga y Benalmádena</li>
             <li>Ejercicios y consejos en Instagram: <a href="https://www.instagram.com/matiasp.padel/" target="_blank" rel="noopener">@matiasp.padel</a></li>
           </ul>
+          <a class="btn btn-ghost about-ig" href="https://www.instagram.com/matiasp.padel/" target="_blank" rel="noopener"><svg class="ig-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Sígueme en Instagram</a>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ INSTAGRAM ============ -->
-    <section class="insta">
-      <div class="wrap insta-inner">
-        <div>
-          <h2>Sígueme en Instagram</h2>
-          <p>Comparto ejercicios, consejos y momentos de mis entrenamientos.</p>
-        </div>
-        <a class="btn btn-ghost" href="https://www.instagram.com/matiasp.padel/" target="_blank" rel="noopener"><svg class="ig-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@matiasp.padel</a>
       </div>
     </section>
 
@@ -275,7 +289,7 @@
     </section>
 
     <!-- ============ TARIFAS ============ -->
-    <section id="tarifas" class="section section-alt" data-num="04">
+    <section id="tarifas" class="section snap" data-num="05" data-label="Tarifas">
       <div class="wrap">
         <p class="kicker">Precios</p>
         <h2>Tarifas</h2>
@@ -308,7 +322,7 @@
     </section>
 
     <!-- ============ CÓMO EMPEZAR ============ -->
-    <section class="section" data-num="05">
+    <section id="empezar" class="section section-alt snap" data-num="06" data-label="Cómo empezar">
       <div class="wrap">
         <p class="kicker">Paso a paso</p>
         <h2>Cómo empezar</h2>
@@ -330,7 +344,7 @@
     </section>
 
     <!-- ============ GALERÍA ============ -->
-    <section id="galeria" class="section section-alt" data-num="06">
+    <section id="galeria" class="section snap" data-num="07" data-label="En pista">
       <div class="wrap">
         <p class="kicker">Galería</p>
         <h2>En pista</h2>
@@ -346,7 +360,7 @@
     </section>
 
     <!-- ============ PREGUNTAS FRECUENTES ============ -->
-    <section id="preguntas" class="section" data-num="07">
+    <section id="preguntas" class="section section-alt snap" data-num="08" data-label="Preguntas">
       <div class="wrap faq-wrap">
         <div>
           <p class="kicker">Dudas</p>
@@ -387,7 +401,7 @@
     </section>
 
     <!-- ============ DÓNDE Y CUÁNDO ============ -->
-    <section id="donde" class="section section-alt" data-num="08">
+    <section id="donde" class="section snap" data-num="09" data-label="Dónde">
       <div class="wrap where">
         <div>
           <p class="kicker">Málaga · Benalmádena</p>
@@ -411,7 +425,7 @@
     </section>
 
     <!-- ============ CONTACTO ============ -->
-    <section id="contacto" class="contact">
+    <section id="contacto" class="contact snap" data-label="Reservar">
       <div class="wrap contact-grid">
         <div>
           <p class="kicker">Contacto</p>
@@ -468,6 +482,7 @@
       </div>
       <nav class="footer-nav" aria-label="Pie de página">
         <a href="#metodo">Método</a>
+        <a href="#pista">Pista 3D</a>
         <a href="#clases">Clases</a>
         <a href="#tarifas">Tarifas</a>
         <a href="#preguntas">Preguntas</a>
@@ -492,5 +507,6 @@
   <script src="js/vendor/three.min.js" defer></script>
   <script src="js/logo-data.js" defer></script>
   <script src="js/racket.js" defer></script>
+  <script src="js/court.js" defer></script>
 </body>
 </html>
