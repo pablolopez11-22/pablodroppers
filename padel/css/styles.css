@@ -592,7 +592,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   content: attr(data-num);
   position: absolute; top: 1.5rem; right: max(var(--gutter), calc((100% - var(--wrap)) / 2));
   font: 900 clamp(7rem, 20vw, 19rem)/1 var(--font-display); letter-spacing: -.05em;
-  color: transparent; -webkit-text-stroke: 1.5px rgba(233, 237, 241, .12);
+  color: rgba(233, 237, 241, .045);
   transform: translate3d(0, calc((var(--p, .5) - .5) * -40vh), 0);
   pointer-events: none; z-index: 0;
 }
@@ -612,7 +612,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   background: var(--grad-silver) 0 0 / 100% 1lh; -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: #E4E4E4;
 }
-.marquee-outline span { background: none; -webkit-text-stroke: 1.5px #E9EDF1; }
+.marquee-outline span { background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.08)); -webkit-background-clip: text; background-clip: text; }
 .marquee i {
   width: clamp(16px, 2.2vw, 34px); aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #F8F99A, #DED605 55%, #8F8800);
@@ -711,5 +711,5 @@ main h2 .wi { background: var(--shine) 160% 0 / 250% 100% no-repeat, var(--grad-
 }
 
 @media (max-width: 760px) {
-  .section[data-num]::before { -webkit-text-stroke-color: rgba(233, 237, 241, .07); top: 3rem; }
+  .section[data-num]::before { color: rgba(233, 237, 241, .035); top: 3rem; }
 }
