@@ -1,10 +1,10 @@
 /* =========================================================
    Animaciones al hacer scroll
-   - Los títulos entran palabra a palabra desde abajo.
-   - Textos, tarjetas y fotos aparecen escalonados al llegar a ellos.
-   - Cinta de texto que se mueve más rápido cuanto más rápido haces scroll.
-   - Foto de portada con paralaje, números gigantes de sección y
-     bloque de contacto que se abre al llegar.
+   - Títulos cromados con destellos; textos, tarjetas y fotos que
+     aparecen escalonados al llegar a ellos.
+   - Índice lateral, scroll sección a sección y cursor con forma de bola.
+   - Los efectos ligados al scroll (paralaje, cinta, barra de progreso)
+     van en CSS para que los mueva la tarjeta gráfica y no el procesador.
    Si el dispositivo pide "reducir movimiento", todo se muestra quieto.
    ========================================================= */
 (function () {
@@ -13,38 +13,25 @@
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- 1. Partir títulos en palabras ---------- */
-  function splitWords(el) {
-    var i = 0;
-    (function walk(node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
-        if (child.nodeType === 3) {
-          var parts = child.textContent.split(/(\s+)/);
-          var frag = document.createDocumentFragment();
-          parts.forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
-            var w = document.createElement("span");
-            w.className = "w";
-            var wi = document.createElement("span");
-            wi.className = "wi";
-            wi.style.setProperty("--i", i++);
-            wi.textContent = part;
-            w.appendChild(wi);
-            frag.appendChild(w);
-          });
-          node.replaceChild(frag, child);
-        } else if (child.nodeType === 1) {
-          walk(child);
-        }
-      });
-    })(el);
-    el.classList.add("is-split");
-  }
-
+  /* ---------- 1. Títulos cromados ----------
+     El texto va dentro de un <span class="chrome"> (degradado plateado y relieve)
+     y los destellos quedan fuera, para que animarlos no obligue a redibujar el relieve. */
   document.querySelectorAll("h1, main h2").forEach(function (h) {
-    splitWords(h);
-    h.setAttribute("data-reveal", "words");
+    var chrome = document.createElement("span");
+    chrome.className = "chrome";
+    while (h.firstChild) chrome.appendChild(h.firstChild);
+    h.appendChild(chrome);
+    h.classList.add("is-chromed");
+    if (!h.closest(".contact")) {
+      var n = h.tagName === "H1" ? 3 : 1;
+      for (var k = 0; k < n; k++) {
+        var sp = document.createElement("span");
+        sp.className = "spark spark-" + (k + 1);
+        sp.setAttribute("aria-hidden", "true");
+        h.appendChild(sp);
+      }
+    }
+    h.setAttribute("data-reveal", "rise");
   });
 
   /* ---------- 2. Marcar lo que aparece al hacer scroll ---------- */
@@ -89,7 +76,6 @@
   mark(".scroll-cue", "up");
 
   // retrasos de la portada (entra al cargar, no al hacer scroll)
-  var heroH1 = document.querySelector(".hero h1");
   var heroLead = document.querySelector(".hero-lead");
   var heroActions = document.querySelector(".hero-actions");
   var heroTrust = document.querySelector(".hero-trust");
@@ -179,7 +165,7 @@
       else top = snaps[i].getBoundingClientRect().top + window.scrollY - headerH();
       locked = true; settle = true;
       window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
-      setTimeout(function () { locked = false; }, reduce ? 120 : 850);
+      setTimeout(function () { locked = false; }, reduce ? 120 : 700);
     };
     window.addEventListener("wheel", function (e) {
       if (e.ctrlKey || window.innerHeight < 500) return; // zoom o pantallas muy bajas: scroll normal
@@ -208,14 +194,20 @@
     }, { passive: false });
   }
 
-  /* ---------- 5. Cursor con forma de bola (solo ratón) ---------- */
-  var cursor = null, cx = -100, cy = -100, tx = -100, ty = -100;
+  /* ---------- 5. Cursor con forma de bola (solo ratón) ----------
+     Solo se anima mientras se mueve el ratón. */
   if (!reduce && window.matchMedia("(pointer: fine)").matches) {
-    cursor = document.createElement("div");
+    var cursor = document.createElement("div"), cx = 0, cy = 0, tx = 0, ty = 0, running = false;
     cursor.className = "cursor";
     cursor.setAttribute("aria-hidden", "true");
     cursor.innerHTML = "<span>Arrastra</span>";
     document.body.appendChild(cursor);
+    var follow = function () {
+      cx += (tx - cx) * 0.3; cy += (ty - cy) * 0.3;
+      cursor.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+      if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) requestAnimationFrame(follow);
+      else running = false;
+    };
     document.addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse") return;
       tx = e.clientX; ty = e.clientY;
@@ -225,84 +217,16 @@
       var link = !drag && t.closest && t.closest("a, button, summary, select, input, textarea, label");
       cursor.classList.toggle("is-drag", !!drag && !(t.closest && t.closest("button")));
       cursor.classList.toggle("is-link", !!link);
-    });
+      if (!running) { running = true; requestAnimationFrame(follow); }
+    }, { passive: true });
     document.documentElement.addEventListener("mouseleave", function () { cursor.classList.remove("is-on"); });
   }
 
-  /* ---------- 6. Efectos ligados al scroll ---------- */
-  var bar = document.createElement("div");
-  bar.className = "scroll-progress";
-  bar.setAttribute("aria-hidden", "true");
-  document.body.appendChild(bar);
-
-  if (reduce) { bar.style.display = "none"; return; }
-
-  var heroImg = document.querySelector(".hero-photo img");
-  var heroText = document.querySelector(".hero-text");
-  var contact = document.querySelector(".contact");
-  var numbered = Array.prototype.slice.call(document.querySelectorAll("[data-num]"));
-  var rows = Array.prototype.slice.call(document.querySelectorAll(".marquee-row")).map(function (row, i) {
-    return { el: row, track: row.querySelector(".marquee-track"), x: 0, dir: i % 2 ? 1 : -1 };
-  });
-
-  var lastY = window.scrollY, velocity = 0, lastT = performance.now();
-
-  function frame(t) {
-    var dt = Math.min((t - lastT) / 1000, 0.05);
-    lastT = t;
-    var y = window.scrollY;
-    var vh = window.innerHeight;
-    var max = root.scrollHeight - vh;
-
-    // velocidad del scroll, suavizada
-    velocity += ((y - lastY) / Math.max(dt, 0.001) - velocity) * 0.12;
-    lastY = y;
-
-    bar.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
-
-    // portada: la foto baja más despacio que la página y el texto se desvanece
-    if (y < vh * 1.2) {
-      if (heroImg) heroImg.style.transform = "translate3d(0," + (y * 0.28).toFixed(1) + "px,0)";
-      if (heroText) {
-        heroText.style.transform = "translate3d(0," + (y * -0.12).toFixed(1) + "px,0)";
-        heroText.style.opacity = Math.max(0, 1 - y / (vh * 0.85)).toFixed(3);
-      }
-    }
-
-    // cinta de texto: se acelera y se inclina con el scroll
-    var boost = Math.min(Math.abs(velocity) * 0.25, 900);
-    var skew = Math.max(-8, Math.min(8, velocity * -0.006));
-    rows.forEach(function (r) {
-      var rect = r.el.getBoundingClientRect();
-      if (rect.bottom < -50 || rect.top > vh + 50) return;
-      var half = r.track.scrollWidth / 2;
-      r.x += r.dir * (45 + boost) * dt;
-      if (half > 0) r.x = ((r.x % half) + half) % half;
-      r.track.style.transform = "translate3d(" + (-r.x).toFixed(1) + "px,0,0) skewX(" + skew.toFixed(2) + "deg)";
-    });
-
-    // números gigantes de sección: suben a otra velocidad (profundidad)
-    numbered.forEach(function (s) {
-      var rect = s.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > vh) return;
-      var p = (vh - rect.top) / (vh + rect.height); // 0 → 1 mientras cruza la pantalla
-      s.style.setProperty("--p", p.toFixed(3));
-    });
-
-    // contacto: el bloque se abre al entrar en pantalla
-    if (contact) {
-      var cr = contact.getBoundingClientRect();
-      var cp = Math.max(0, Math.min(1, (vh - cr.top) / (vh * 0.7)));
-      contact.style.setProperty("--open", cp.toFixed(3));
-    }
-
-    // cursor: sigue al ratón con un poco de retraso
-    if (cursor) {
-      cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
-      cursor.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
-    }
-
-    requestAnimationFrame(frame);
+  /* ---------- 6. Barra de progreso (la mueve el CSS con el scroll) ---------- */
+  if (!reduce && window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()")) {
+    var bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
   }
-  requestAnimationFrame(frame);
 })();

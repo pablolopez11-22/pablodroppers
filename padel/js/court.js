@@ -10,6 +10,8 @@
   const host = document.getElementById("court-3d");
   if (!host || !window.THREE) return;
   const THREE = window.THREE;
+  const DELAY = 1800;
+  const boot = () => {
 
   let renderer;
   try {
@@ -19,7 +21,7 @@
   }
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;
@@ -121,7 +123,6 @@
   [-5.05, 5.05].forEach((x) => {
     const p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.95, 12), metal);
     p.position.set(x, 0.475, 0);
-    p.castShadow = true;
     court.add(p);
   });
 
@@ -151,7 +152,6 @@
   const post = (x, z, h) => {
     const p = new THREE.Mesh(new THREE.BoxGeometry(0.08, h, 0.08), metal);
     p.position.set(x, h / 2, z);
-    p.castShadow = true;
     court.add(p);
   };
 
@@ -466,4 +466,16 @@
     renderer.render(scene, camera);
   };
   tick();
+  };
+  // El 3D se prepara cuando el navegador está libre después de cargar la página,
+  // o antes si el visitante se acerca a esta sección: así la página carga rápido.
+  let booted = false;
+  const bootOnce = () => { if (!booted) { booted = true; boot(); } };
+  const near = new IntersectionObserver((es) => {
+    if (es.some((e) => e.isIntersecting)) { near.disconnect(); bootOnce(); }
+  }, { rootMargin: "400px 0px" });
+  near.observe(host);
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1));
+  const later = () => setTimeout(() => idle(bootOnce, { timeout: 2500 }), DELAY);
+  if (document.readyState === "complete") later(); else window.addEventListener("load", later);
 })();

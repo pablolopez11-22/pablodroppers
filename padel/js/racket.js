@@ -16,6 +16,8 @@
   const host = document.getElementById("racket-3d");
   if (!host || !window.THREE) return;
   const THREE = window.THREE;
+  const DELAY = 600;
+  const boot = () => {
 
   let renderer;
   try {
@@ -25,7 +27,7 @@
   }
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
@@ -64,7 +66,7 @@
   const key = new THREE.DirectionalLight(0xffffff, 1.5);
   key.position.set(-35, 45, 70);
   key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.mapSize.set(1024, 1024);
   Object.assign(key.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 250 });
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.03;
@@ -256,7 +258,7 @@
     } else {
       g.fillStyle = COLORS.plataAlta;
       g.textAlign = "center";
-      g.font = `900 ${Math.round(5 * S)}px Unbounded, sans-serif`;
+      g.font = `900 ${Math.round(5 * S)}px Montserrat, sans-serif`;
       g.fillText("MP", X(0), Y(-8.4));
     }
   };
@@ -405,7 +407,7 @@
 
   const ball = new THREE.Group();
   ball.add(new THREE.Mesh(
-    new THREE.SphereGeometry(BALL_R, 64, 48),
+    new THREE.SphereGeometry(BALL_R, 40, 28),
     new THREE.MeshPhysicalMaterial({
       color: COLORS.pelota, roughness: 1, bumpMap: feltTex, bumpScale: 0.04,
       sheen: 1, sheenColor: new THREE.Color(COLORS.pelotaClara), sheenRoughness: 0.8,
@@ -422,7 +424,7 @@
     }
   }
   ball.add(new THREE.Mesh(
-    new THREE.TubeGeometry(new Seam(), 240, 0.11, 8, true),
+    new THREE.TubeGeometry(new Seam(), 140, 0.11, 6, true),
     new THREE.MeshStandardMaterial({ color: 0xf2f2e6, roughness: 0.7 })
   ));
   ball.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
@@ -650,4 +652,16 @@
     renderer.render(scene, camera);
   };
   tick();
+  };
+  // El 3D se prepara cuando el navegador está libre después de cargar la página,
+  // o antes si el visitante se acerca a esta sección: así la página carga rápido.
+  let booted = false;
+  const bootOnce = () => { if (!booted) { booted = true; boot(); } };
+  const near = new IntersectionObserver((es) => {
+    if (es.some((e) => e.isIntersecting)) { near.disconnect(); bootOnce(); }
+  }, { rootMargin: "400px 0px" });
+  near.observe(host);
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1));
+  const later = () => setTimeout(() => idle(bootOnce, { timeout: 2500 }), DELAY);
+  if (document.readyState === "complete") later(); else window.addEventListener("load", later);
 })();

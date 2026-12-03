@@ -57,6 +57,6 @@ padel/
 
 Todos los botones de reserva abren WhatsApp con un mensaje ya escrito. No hace falta servidor.
 
-Tipografía: Unbounded (títulos, en plata brillante) y Bricolage Grotesque (textos), de Google Fonts.
+Tipografía: Montserrat (Google Fonts). Títulos en mayúsculas con efecto cromado plateado, relieve y destellos; textos en Montserrat normal.
 
 La web está probada en móviles de 280 a 430 px de ancho (vertical y horizontal), tablets (iPad mini, Air y Pro) y pantallas de 1280 px a 4K. Si el dispositivo tiene activado "reducir movimiento", las animaciones se desactivan.
