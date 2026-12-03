@@ -256,7 +256,7 @@
     } else {
       g.fillStyle = COLORS.plataAlta;
       g.textAlign = "center";
-      g.font = `900 ${Math.round(5 * S)}px Orbitron, Manrope, sans-serif`;
+      g.font = `900 ${Math.round(5 * S)}px Unbounded, sans-serif`;
       g.fillText("MP", X(0), Y(-8.4));
     }
   };

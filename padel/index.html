@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Clases de pádel en Málaga y Benalmádena | Matías Pereira, entrenador de pádel</title>
   <meta name="description" content="Clases de pádel en Málaga y Benalmádena con Matías Pereira, entrenador titulado Nivel 1 FAP. Correcciones personalizadas, ejercicios adaptados a tu nivel y táctica. Particulares y en grupo.">
   <!-- PENDIENTE: dominio definitivo -->
@@ -41,8 +41,9 @@
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Orbitron:wght@700..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Unbounded:wght@500..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -80,7 +81,7 @@
       </div>
       <div class="wrap hero-inner">
         <div class="hero-text">
-          <h1>Clases de pádel en Málaga y Benalmádena</h1>
+          <h1>Clases de <em>pádel</em> en Málaga y Benalmádena</h1>
           <p class="hero-lead">
             Correcciones personalizadas, ejercicios adaptados a tu nivel y táctica
             para tus partidos. Tanto si estás empezando como si ya juegas.
@@ -107,10 +108,23 @@
       </div>
     </section>
 
+    <!-- Cinta de texto en movimiento (decorativa) -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-row"><div class="marquee-track">
+        <span>Pádel</span><i></i><span>Málaga</span><i></i><span>Benalmádena</span><i></i><span>Nivel 1 FAP</span><i></i><span>Todos los niveles</span><i></i>
+        <span>Pádel</span><i></i><span>Málaga</span><i></i><span>Benalmádena</span><i></i><span>Nivel 1 FAP</span><i></i><span>Todos los niveles</span><i></i>
+      </div></div>
+      <div class="marquee-row marquee-outline"><div class="marquee-track">
+        <span>Técnica</span><i></i><span>Táctica</span><i></i><span>Confianza</span><i></i><span>Disfrutar</span><i></i><span>Mejorar</span><i></i>
+        <span>Técnica</span><i></i><span>Táctica</span><i></i><span>Confianza</span><i></i><span>Disfrutar</span><i></i><span>Mejorar</span><i></i>
+      </div></div>
+    </div>
+
     <!-- ============ MÉTODO ============ -->
-    <section id="metodo" class="section why">
+    <section id="metodo" class="section why" data-num="01">
       <div class="wrap why-grid">
         <div>
+        <p class="kicker">Cómo entreno</p>
         <h2>Mi método de entrenamiento</h2>
         <p class="section-intro method-motto">Aprender entendiendo cada golpe, ganar confianza y disfrutar del proceso.</p>
         <ul class="benefits">
@@ -142,8 +156,9 @@
     </section>
 
     <!-- ============ CLASES ============ -->
-    <section id="clases" class="section section-alt">
+    <section id="clases" class="section section-alt" data-num="02">
       <div class="wrap">
+        <p class="kicker">Formatos</p>
         <h2>Clases</h2>
         <p class="section-intro">Elige el formato que mejor encaja contigo. Todas incluyen bolas y material de entrenamiento.</p>
 
@@ -190,13 +205,14 @@
     </section>
 
     <!-- ============ SOBRE MÍ ============ -->
-    <section id="sobre-mi" class="section">
+    <section id="sobre-mi" class="section" data-num="03">
       <div class="wrap about">
         <figure class="about-photo">
           <img src="img/matias-retrato.webp" alt="Matías Pereira sonriendo con su pala en la pista"
                width="708" height="1365" loading="lazy">
         </figure>
         <div class="about-text">
+          <p class="kicker">Tu entrenador</p>
           <h2>Sobre mí</h2>
           <p class="lead">
             Soy Matías Pereira, entrenador de pádel con título Nivel 1 por la FAP.
@@ -259,8 +275,9 @@
     </section>
 
     <!-- ============ TARIFAS ============ -->
-    <section id="tarifas" class="section section-alt">
+    <section id="tarifas" class="section section-alt" data-num="04">
       <div class="wrap">
+        <p class="kicker">Precios</p>
         <h2>Tarifas</h2>
         <p class="section-intro">Precio por persona. La pista <!-- PENDIENTE: --> está incluida.</p>
 
@@ -291,8 +308,9 @@
     </section>
 
     <!-- ============ CÓMO EMPEZAR ============ -->
-    <section class="section">
+    <section class="section" data-num="05">
       <div class="wrap">
+        <p class="kicker">Paso a paso</p>
         <h2>Cómo empezar</h2>
         <ol class="steps">
           <li>
@@ -312,8 +330,9 @@
     </section>
 
     <!-- ============ GALERÍA ============ -->
-    <section id="galeria" class="section section-alt">
+    <section id="galeria" class="section section-alt" data-num="06">
       <div class="wrap">
+        <p class="kicker">Galería</p>
         <h2>En pista</h2>
         <!-- PENDIENTE: sustituye cada .ph por <img src="img/galeria/01.jpg" alt="..."> -->
         <div class="gallery">
@@ -327,9 +346,12 @@
     </section>
 
     <!-- ============ PREGUNTAS FRECUENTES ============ -->
-    <section id="preguntas" class="section">
+    <section id="preguntas" class="section" data-num="07">
       <div class="wrap faq-wrap">
-        <h2>Preguntas frecuentes</h2>
+        <div>
+          <p class="kicker">Dudas</p>
+          <h2>Preguntas frecuentes</h2>
+        </div>
         <!-- PENDIENTE: revisa las respuestas -->
         <div class="faq">
           <details>
@@ -365,9 +387,10 @@
     </section>
 
     <!-- ============ DÓNDE Y CUÁNDO ============ -->
-    <section id="donde" class="section section-alt">
+    <section id="donde" class="section section-alt" data-num="08">
       <div class="wrap where">
         <div>
+          <p class="kicker">Málaga · Benalmádena</p>
           <h2>Dónde y cuándo</h2>
           <p class="lead">Doy clases en Málaga y Benalmádena.</p>
           <!-- PENDIENTE: club(es), dirección y horarios -->
@@ -391,6 +414,7 @@
     <section id="contacto" class="contact">
       <div class="wrap contact-grid">
         <div>
+          <p class="kicker">Contacto</p>
           <h2>Reserva tu clase</h2>
           <p class="lead">Cuéntame tu nivel y qué días te vienen bien. Puedes escribirme por WhatsApp o por mensaje privado en Instagram.</p>
           <a class="btn btn-outline-dark" href="https://ig.me/m/matiasp.padel" target="_blank" rel="noopener"><svg class="ig-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Escribirme por Instagram</a>
@@ -464,6 +488,7 @@
   </a>
 
   <script src="js/main.js" defer></script>
+  <script src="js/scroll-fx.js" defer></script>
   <script src="js/vendor/three.min.js" defer></script>
   <script src="js/logo-data.js" defer></script>
   <script src="js/racket.js" defer></script>

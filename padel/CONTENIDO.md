@@ -45,6 +45,7 @@ padel/
 ├── legal.html          ← aviso legal y privacidad
 ├── css/styles.css      ← colores y diseño (paleta al principio del archivo)
 ├── js/main.js          ← número de WhatsApp (primera línea), menú y formulario
+├── js/scroll-fx.js     ← animaciones al hacer scroll (títulos, fotos, cinta de texto)
 ├── js/racket.js        ← pala 3D (colores al principio del archivo)
 ├── js/logo-data.js     ← logo incrustado para la pala 3D
 ├── tools/build-single.py ← genera la web en un solo archivo HTML
@@ -53,3 +54,7 @@ padel/
 ```
 
 Todos los botones de reserva abren WhatsApp con un mensaje ya escrito. No hace falta servidor.
+
+Tipografía: Unbounded (títulos, en plata brillante) y Bricolage Grotesque (textos), de Google Fonts.
+
+La web está probada en móviles de 280 a 430 px de ancho (vertical y horizontal), tablets (iPad mini, Air y Pro) y pantallas de 1280 px a 4K. Si el dispositivo tiene activado "reducir movimiento", las animaciones se desactivan.
